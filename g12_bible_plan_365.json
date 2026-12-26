@@ -1,0 +1,2192 @@
+[
+  {
+    "day": 1,
+    "month_day": "Jan 01",
+    "am": "Matthew 1:1–15",
+    "pm": "Genesis 1–3"
+  },
+  {
+    "day": 2,
+    "month_day": "Jan 02",
+    "am": "Matthew 1:16–end",
+    "pm": "Genesis 4–5"
+  },
+  {
+    "day": 3,
+    "month_day": "Jan 03",
+    "am": "Matthew 2:1–15",
+    "pm": "Genesis 6–8"
+  },
+  {
+    "day": 4,
+    "month_day": "Jan 04",
+    "am": "Matthew 2:16–end",
+    "pm": "Genesis 9–10"
+  },
+  {
+    "day": 5,
+    "month_day": "Jan 05",
+    "am": "Matthew 3:1–15",
+    "pm": "Genesis 11–13"
+  },
+  {
+    "day": 6,
+    "month_day": "Jan 06",
+    "am": "Matthew 3:16–end",
+    "pm": "Genesis 14–15"
+  },
+  {
+    "day": 7,
+    "month_day": "Jan 07",
+    "am": "Matthew 4:1–15",
+    "pm": "Genesis 16–18"
+  },
+  {
+    "day": 8,
+    "month_day": "Jan 08",
+    "am": "Matthew 4:16–end",
+    "pm": "Genesis 19–20"
+  },
+  {
+    "day": 9,
+    "month_day": "Jan 09",
+    "am": "Matthew 5:1–15",
+    "pm": "Genesis 21–23"
+  },
+  {
+    "day": 10,
+    "month_day": "Jan 10",
+    "am": "Matthew 5:16–end",
+    "pm": "Genesis 24–25"
+  },
+  {
+    "day": 11,
+    "month_day": "Jan 11",
+    "am": "Matthew 6",
+    "pm": "Genesis 26–28"
+  },
+  {
+    "day": 12,
+    "month_day": "Jan 12",
+    "am": "Matthew 7:1–15",
+    "pm": "Genesis 29–30"
+  },
+  {
+    "day": 13,
+    "month_day": "Jan 13",
+    "am": "Matthew 7:16–end",
+    "pm": "Genesis 31–33"
+  },
+  {
+    "day": 14,
+    "month_day": "Jan 14",
+    "am": "Matthew 8:1–15",
+    "pm": "Genesis 34–35"
+  },
+  {
+    "day": 15,
+    "month_day": "Jan 15",
+    "am": "Matthew 8:16–end",
+    "pm": "Genesis 36–38"
+  },
+  {
+    "day": 16,
+    "month_day": "Jan 16",
+    "am": "Matthew 9:1–15",
+    "pm": "Genesis 39–40"
+  },
+  {
+    "day": 17,
+    "month_day": "Jan 17",
+    "am": "Matthew 9:16–end",
+    "pm": "Genesis 41–43"
+  },
+  {
+    "day": 18,
+    "month_day": "Jan 18",
+    "am": "Matthew 10:1–15",
+    "pm": "Genesis 44–45"
+  },
+  {
+    "day": 19,
+    "month_day": "Jan 19",
+    "am": "Matthew 10:16–end",
+    "pm": "Genesis 46–48"
+  },
+  {
+    "day": 20,
+    "month_day": "Jan 20",
+    "am": "Matthew 11:1–15",
+    "pm": "Genesis 49–50"
+  },
+  {
+    "day": 21,
+    "month_day": "Jan 21",
+    "am": "Matthew 11:16–end",
+    "pm": "Exodus 1–3"
+  },
+  {
+    "day": 22,
+    "month_day": "Jan 22",
+    "am": "Matthew 12:1–15",
+    "pm": "Exodus 4–5"
+  },
+  {
+    "day": 23,
+    "month_day": "Jan 23",
+    "am": "Matthew 12:16–end",
+    "pm": "Exodus 6–8"
+  },
+  {
+    "day": 24,
+    "month_day": "Jan 24",
+    "am": "Matthew 13:1–15",
+    "pm": "Exodus 9–10"
+  },
+  {
+    "day": 25,
+    "month_day": "Jan 25",
+    "am": "Matthew 13:16–end",
+    "pm": "Exodus 11–13"
+  },
+  {
+    "day": 26,
+    "month_day": "Jan 26",
+    "am": "Matthew 14:1–15",
+    "pm": "Exodus 14–15"
+  },
+  {
+    "day": 27,
+    "month_day": "Jan 27",
+    "am": "Matthew 14:16–end",
+    "pm": "Exodus 16–18"
+  },
+  {
+    "day": 28,
+    "month_day": "Jan 28",
+    "am": "Matthew 15:1–15",
+    "pm": "Exodus 19–21"
+  },
+  {
+    "day": 29,
+    "month_day": "Jan 29",
+    "am": "Matthew 15:16–end",
+    "pm": "Exodus 22–23"
+  },
+  {
+    "day": 30,
+    "month_day": "Jan 30",
+    "am": "Matthew 16",
+    "pm": "Exodus 24–26"
+  },
+  {
+    "day": 31,
+    "month_day": "Jan 31",
+    "am": "Matthew 17:1–15",
+    "pm": "Exodus 27–28"
+  },
+  {
+    "day": 32,
+    "month_day": "Feb 01",
+    "am": "Matthew 17:16–end",
+    "pm": "Exodus 29–31"
+  },
+  {
+    "day": 33,
+    "month_day": "Feb 02",
+    "am": "Matthew 18:1–15",
+    "pm": "Exodus 32–33"
+  },
+  {
+    "day": 34,
+    "month_day": "Feb 03",
+    "am": "Matthew 18:16–end",
+    "pm": "Exodus 34–36"
+  },
+  {
+    "day": 35,
+    "month_day": "Feb 04",
+    "am": "Matthew 19:1–15",
+    "pm": "Exodus 37–38"
+  },
+  {
+    "day": 36,
+    "month_day": "Feb 05",
+    "am": "Matthew 19:16–end",
+    "pm": "Exodus 39 – Leviticus 1"
+  },
+  {
+    "day": 37,
+    "month_day": "Feb 06",
+    "am": "Matthew 20:1–15",
+    "pm": "Leviticus 2–3"
+  },
+  {
+    "day": 38,
+    "month_day": "Feb 07",
+    "am": "Matthew 20:16–end",
+    "pm": "Leviticus 4–6"
+  },
+  {
+    "day": 39,
+    "month_day": "Feb 08",
+    "am": "Matthew 21:1–15",
+    "pm": "Leviticus 7–8"
+  },
+  {
+    "day": 40,
+    "month_day": "Feb 09",
+    "am": "Matthew 21:16–end",
+    "pm": "Leviticus 9–11"
+  },
+  {
+    "day": 41,
+    "month_day": "Feb 10",
+    "am": "Matthew 22:1–15",
+    "pm": "Leviticus 12–13"
+  },
+  {
+    "day": 42,
+    "month_day": "Feb 11",
+    "am": "Matthew 22:16–end",
+    "pm": "Leviticus 14–16"
+  },
+  {
+    "day": 43,
+    "month_day": "Feb 12",
+    "am": "Matthew 23:1–15",
+    "pm": "Leviticus 17–18"
+  },
+  {
+    "day": 44,
+    "month_day": "Feb 13",
+    "am": "Matthew 23:16–end",
+    "pm": "Leviticus 19–21"
+  },
+  {
+    "day": 45,
+    "month_day": "Feb 14",
+    "am": "Matthew 24:1–15",
+    "pm": "Leviticus 22–23"
+  },
+  {
+    "day": 46,
+    "month_day": "Feb 15",
+    "am": "Matthew 24:16–end",
+    "pm": "Leviticus 24–26"
+  },
+  {
+    "day": 47,
+    "month_day": "Feb 16",
+    "am": "Matthew 25",
+    "pm": "Leviticus 27 – Numbers 1"
+  },
+  {
+    "day": 48,
+    "month_day": "Feb 17",
+    "am": "Matthew 26:1–15",
+    "pm": "Numbers 2–4"
+  },
+  {
+    "day": 49,
+    "month_day": "Feb 18",
+    "am": "Matthew 26:16–end",
+    "pm": "Numbers 5–6"
+  },
+  {
+    "day": 50,
+    "month_day": "Feb 19",
+    "am": "Matthew 27:1–15",
+    "pm": "Numbers 7–9"
+  },
+  {
+    "day": 51,
+    "month_day": "Feb 20",
+    "am": "Matthew 27:16–end",
+    "pm": "Numbers 10–11"
+  },
+  {
+    "day": 52,
+    "month_day": "Feb 21",
+    "am": "Matthew 28:1–15",
+    "pm": "Numbers 12–14"
+  },
+  {
+    "day": 53,
+    "month_day": "Feb 22",
+    "am": "Matthew 28:16–end",
+    "pm": "Numbers 15–16"
+  },
+  {
+    "day": 54,
+    "month_day": "Feb 23",
+    "am": "Mark 1:1–15",
+    "pm": "Numbers 17–19"
+  },
+  {
+    "day": 55,
+    "month_day": "Feb 24",
+    "am": "Mark 1:16–end",
+    "pm": "Numbers 20–21"
+  },
+  {
+    "day": 56,
+    "month_day": "Feb 25",
+    "am": "Mark 2:1–15",
+    "pm": "Numbers 22–24"
+  },
+  {
+    "day": 57,
+    "month_day": "Feb 26",
+    "am": "Mark 2:16–end",
+    "pm": "Numbers 25–27"
+  },
+  {
+    "day": 58,
+    "month_day": "Feb 27",
+    "am": "Mark 3:1–15",
+    "pm": "Numbers 28–29"
+  },
+  {
+    "day": 59,
+    "month_day": "Feb 28",
+    "am": "Mark 3:16–end",
+    "pm": "Numbers 30–32"
+  },
+  {
+    "day": 60,
+    "month_day": "Mar 01",
+    "am": "Mark 4:1–15",
+    "pm": "Numbers 33–34"
+  },
+  {
+    "day": 61,
+    "month_day": "Mar 02",
+    "am": "Mark 4:16–end",
+    "pm": "Numbers 35 – Deuteronomy 1"
+  },
+  {
+    "day": 62,
+    "month_day": "Mar 03",
+    "am": "Mark 5:1–15",
+    "pm": "Deuteronomy 2–3"
+  },
+  {
+    "day": 63,
+    "month_day": "Mar 04",
+    "am": "Mark 5:16–end",
+    "pm": "Deuteronomy 4–6"
+  },
+  {
+    "day": 64,
+    "month_day": "Mar 05",
+    "am": "Mark 6:1–15",
+    "pm": "Deuteronomy 7–8"
+  },
+  {
+    "day": 65,
+    "month_day": "Mar 06",
+    "am": "Mark 6:16–end",
+    "pm": "Deuteronomy 9–11"
+  },
+  {
+    "day": 66,
+    "month_day": "Mar 07",
+    "am": "Mark 7",
+    "pm": "Deuteronomy 12–13"
+  },
+  {
+    "day": 67,
+    "month_day": "Mar 08",
+    "am": "Mark 8:1–15",
+    "pm": "Deuteronomy 14–16"
+  },
+  {
+    "day": 68,
+    "month_day": "Mar 09",
+    "am": "Mark 8:16–end",
+    "pm": "Deuteronomy 17–18"
+  },
+  {
+    "day": 69,
+    "month_day": "Mar 10",
+    "am": "Mark 9:1–15",
+    "pm": "Deuteronomy 19–21"
+  },
+  {
+    "day": 70,
+    "month_day": "Mar 11",
+    "am": "Mark 9:16–end",
+    "pm": "Deuteronomy 22–23"
+  },
+  {
+    "day": 71,
+    "month_day": "Mar 12",
+    "am": "Mark 10:1–15",
+    "pm": "Deuteronomy 24–26"
+  },
+  {
+    "day": 72,
+    "month_day": "Mar 13",
+    "am": "Mark 10:16–end",
+    "pm": "Deuteronomy 27–28"
+  },
+  {
+    "day": 73,
+    "month_day": "Mar 14",
+    "am": "Mark 11:1–15",
+    "pm": "Deuteronomy 29–31"
+  },
+  {
+    "day": 74,
+    "month_day": "Mar 15",
+    "am": "Mark 11:16–end",
+    "pm": "Deuteronomy 32–33"
+  },
+  {
+    "day": 75,
+    "month_day": "Mar 16",
+    "am": "Mark 12:1–15",
+    "pm": "Deuteronomy 34 – Joshua 2"
+  },
+  {
+    "day": 76,
+    "month_day": "Mar 17",
+    "am": "Mark 12:16–end",
+    "pm": "Joshua 3–4"
+  },
+  {
+    "day": 77,
+    "month_day": "Mar 18",
+    "am": "Mark 13:1–15",
+    "pm": "Joshua 5–7"
+  },
+  {
+    "day": 78,
+    "month_day": "Mar 19",
+    "am": "Mark 13:16–end",
+    "pm": "Joshua 8–9"
+  },
+  {
+    "day": 79,
+    "month_day": "Mar 20",
+    "am": "Mark 14:1–15",
+    "pm": "Joshua 10–12"
+  },
+  {
+    "day": 80,
+    "month_day": "Mar 21",
+    "am": "Mark 14:16–end",
+    "pm": "Joshua 13–14"
+  },
+  {
+    "day": 81,
+    "month_day": "Mar 22",
+    "am": "Mark 15:1–15",
+    "pm": "Joshua 15–17"
+  },
+  {
+    "day": 82,
+    "month_day": "Mar 23",
+    "am": "Mark 15:16–end",
+    "pm": "Joshua 18–19"
+  },
+  {
+    "day": 83,
+    "month_day": "Mar 24",
+    "am": "Mark 16",
+    "pm": "Joshua 20–22"
+  },
+  {
+    "day": 84,
+    "month_day": "Mar 25",
+    "am": "Luke 1:1–15",
+    "pm": "Joshua 23 – Judges 1"
+  },
+  {
+    "day": 85,
+    "month_day": "Mar 26",
+    "am": "Luke 1:16–end",
+    "pm": "Judges 2–3"
+  },
+  {
+    "day": 86,
+    "month_day": "Mar 27",
+    "am": "Luke 2:1–15",
+    "pm": "Judges 4–6"
+  },
+  {
+    "day": 87,
+    "month_day": "Mar 28",
+    "am": "Luke 2:16–end",
+    "pm": "Judges 7–8"
+  },
+  {
+    "day": 88,
+    "month_day": "Mar 29",
+    "am": "Luke 3:1–15",
+    "pm": "Judges 9–11"
+  },
+  {
+    "day": 89,
+    "month_day": "Mar 30",
+    "am": "Luke 3:16–end",
+    "pm": "Judges 12–13"
+  },
+  {
+    "day": 90,
+    "month_day": "Mar 31",
+    "am": "Luke 4:1–15",
+    "pm": "Judges 14–16"
+  },
+  {
+    "day": 91,
+    "month_day": "Apr 01",
+    "am": "Luke 4:16–end",
+    "pm": "Judges 17–18"
+  },
+  {
+    "day": 92,
+    "month_day": "Apr 02",
+    "am": "Luke 5:1–15",
+    "pm": "Judges 19–21"
+  },
+  {
+    "day": 93,
+    "month_day": "Apr 03",
+    "am": "Luke 5:16–end",
+    "pm": "Ruth 1–2"
+  },
+  {
+    "day": 94,
+    "month_day": "Apr 04",
+    "am": "Luke 6:1–15",
+    "pm": "Ruth 3 – 1 Samuel 1"
+  },
+  {
+    "day": 95,
+    "month_day": "Apr 05",
+    "am": "Luke 6:16–end",
+    "pm": "1 Samuel 2–3"
+  },
+  {
+    "day": 96,
+    "month_day": "Apr 06",
+    "am": "Luke 7:1–15",
+    "pm": "1 Samuel 4–6"
+  },
+  {
+    "day": 97,
+    "month_day": "Apr 07",
+    "am": "Luke 7:16–end",
+    "pm": "1 Samuel 7–8"
+  },
+  {
+    "day": 98,
+    "month_day": "Apr 08",
+    "am": "Luke 8:1–15",
+    "pm": "1 Samuel 9–11"
+  },
+  {
+    "day": 99,
+    "month_day": "Apr 09",
+    "am": "Luke 8:16–end",
+    "pm": "1 Samuel 12–13"
+  },
+  {
+    "day": 100,
+    "month_day": "Apr 10",
+    "am": "Luke 9:1–15",
+    "pm": "1 Samuel 14–16"
+  },
+  {
+    "day": 101,
+    "month_day": "Apr 11",
+    "am": "Luke 9:16–end",
+    "pm": "1 Samuel 17–18"
+  },
+  {
+    "day": 102,
+    "month_day": "Apr 12",
+    "am": "Luke 10",
+    "pm": "1 Samuel 19–21"
+  },
+  {
+    "day": 103,
+    "month_day": "Apr 13",
+    "am": "Luke 11:1–15",
+    "pm": "1 Samuel 22–23"
+  },
+  {
+    "day": 104,
+    "month_day": "Apr 14",
+    "am": "Luke 11:16–end",
+    "pm": "1 Samuel 24–26"
+  },
+  {
+    "day": 105,
+    "month_day": "Apr 15",
+    "am": "Luke 12:1–15",
+    "pm": "1 Samuel 27–28"
+  },
+  {
+    "day": 106,
+    "month_day": "Apr 16",
+    "am": "Luke 12:16–end",
+    "pm": "1 Samuel 29–31"
+  },
+  {
+    "day": 107,
+    "month_day": "Apr 17",
+    "am": "Luke 13:1–15",
+    "pm": "2 Samuel 1–2"
+  },
+  {
+    "day": 108,
+    "month_day": "Apr 18",
+    "am": "Luke 13:16–end",
+    "pm": "2 Samuel 3–5"
+  },
+  {
+    "day": 109,
+    "month_day": "Apr 19",
+    "am": "Luke 14:1–15",
+    "pm": "2 Samuel 6–7"
+  },
+  {
+    "day": 110,
+    "month_day": "Apr 20",
+    "am": "Luke 14:16–end",
+    "pm": "2 Samuel 8–10"
+  },
+  {
+    "day": 111,
+    "month_day": "Apr 21",
+    "am": "Luke 15:1–15",
+    "pm": "2 Samuel 11–12"
+  },
+  {
+    "day": 112,
+    "month_day": "Apr 22",
+    "am": "Luke 15:16–end",
+    "pm": "2 Samuel 13–15"
+  },
+  {
+    "day": 113,
+    "month_day": "Apr 23",
+    "am": "Luke 16:1–15",
+    "pm": "2 Samuel 16–18"
+  },
+  {
+    "day": 114,
+    "month_day": "Apr 24",
+    "am": "Luke 16:16–end",
+    "pm": "2 Samuel 19–20"
+  },
+  {
+    "day": 115,
+    "month_day": "Apr 25",
+    "am": "Luke 17:1–15",
+    "pm": "2 Samuel 21–23"
+  },
+  {
+    "day": 116,
+    "month_day": "Apr 26",
+    "am": "Luke 17:16–end",
+    "pm": "2 Samuel 24 – 1 Kings 1"
+  },
+  {
+    "day": 117,
+    "month_day": "Apr 27",
+    "am": "Luke 18:1–15",
+    "pm": "1 Kings 2–4"
+  },
+  {
+    "day": 118,
+    "month_day": "Apr 28",
+    "am": "Luke 18:16–end",
+    "pm": "1 Kings 5–6"
+  },
+  {
+    "day": 119,
+    "month_day": "Apr 29",
+    "am": "Luke 19:1–15",
+    "pm": "1 Kings 7–9"
+  },
+  {
+    "day": 120,
+    "month_day": "Apr 30",
+    "am": "Luke 19:16–end",
+    "pm": "1 Kings 10–11"
+  },
+  {
+    "day": 121,
+    "month_day": "May 01",
+    "am": "Luke 20",
+    "pm": "1 Kings 12–14"
+  },
+  {
+    "day": 122,
+    "month_day": "May 02",
+    "am": "Luke 21:1–15",
+    "pm": "1 Kings 15–16"
+  },
+  {
+    "day": 123,
+    "month_day": "May 03",
+    "am": "Luke 21:16–end",
+    "pm": "1 Kings 17–19"
+  },
+  {
+    "day": 124,
+    "month_day": "May 04",
+    "am": "Luke 22:1–15",
+    "pm": "1 Kings 20–21"
+  },
+  {
+    "day": 125,
+    "month_day": "May 05",
+    "am": "Luke 22:16–end",
+    "pm": "1 Kings 22 – 2 Kings 2"
+  },
+  {
+    "day": 126,
+    "month_day": "May 06",
+    "am": "Luke 23:1–15",
+    "pm": "2 Kings 3–4"
+  },
+  {
+    "day": 127,
+    "month_day": "May 07",
+    "am": "Luke 23:16–end",
+    "pm": "2 Kings 5–7"
+  },
+  {
+    "day": 128,
+    "month_day": "May 08",
+    "am": "Luke 24:1–15",
+    "pm": "2 Kings 8–9"
+  },
+  {
+    "day": 129,
+    "month_day": "May 09",
+    "am": "Luke 24:16–end",
+    "pm": "2 Kings 10–12"
+  },
+  {
+    "day": 130,
+    "month_day": "May 10",
+    "am": "John 1:1–15",
+    "pm": "2 Kings 13–14"
+  },
+  {
+    "day": 131,
+    "month_day": "May 11",
+    "am": "John 1:16–end",
+    "pm": "2 Kings 15–17"
+  },
+  {
+    "day": 132,
+    "month_day": "May 12",
+    "am": "John 2:1–15",
+    "pm": "2 Kings 18–19"
+  },
+  {
+    "day": 133,
+    "month_day": "May 13",
+    "am": "John 2:16–end",
+    "pm": "2 Kings 20–22"
+  },
+  {
+    "day": 134,
+    "month_day": "May 14",
+    "am": "John 3:1–15",
+    "pm": "2 Kings 23–24"
+  },
+  {
+    "day": 135,
+    "month_day": "May 15",
+    "am": "John 3:16–end",
+    "pm": "2 Kings 25 – 1 Chronicles 2"
+  },
+  {
+    "day": 136,
+    "month_day": "May 16",
+    "am": "John 4:1–15",
+    "pm": "1 Chronicles 3–4"
+  },
+  {
+    "day": 137,
+    "month_day": "May 17",
+    "am": "John 4:16–end",
+    "pm": "1 Chronicles 5–7"
+  },
+  {
+    "day": 138,
+    "month_day": "May 18",
+    "am": "John 5:1–15",
+    "pm": "1 Chronicles 8–9"
+  },
+  {
+    "day": 139,
+    "month_day": "May 19",
+    "am": "John 5:16–end",
+    "pm": "1 Chronicles 10–12"
+  },
+  {
+    "day": 140,
+    "month_day": "May 20",
+    "am": "John 6",
+    "pm": "1 Chronicles 13–15"
+  },
+  {
+    "day": 141,
+    "month_day": "May 21",
+    "am": "John 7:1–15",
+    "pm": "1 Chronicles 16–17"
+  },
+  {
+    "day": 142,
+    "month_day": "May 22",
+    "am": "John 7:16–end",
+    "pm": "1 Chronicles 18–20"
+  },
+  {
+    "day": 143,
+    "month_day": "May 23",
+    "am": "John 8:1–15",
+    "pm": "1 Chronicles 21–22"
+  },
+  {
+    "day": 144,
+    "month_day": "May 24",
+    "am": "John 8:16–end",
+    "pm": "1 Chronicles 23–25"
+  },
+  {
+    "day": 145,
+    "month_day": "May 25",
+    "am": "John 9:1–15",
+    "pm": "1 Chronicles 26–27"
+  },
+  {
+    "day": 146,
+    "month_day": "May 26",
+    "am": "John 9:16–end",
+    "pm": "1 Chronicles 28 – 2 Chronicles 1"
+  },
+  {
+    "day": 147,
+    "month_day": "May 27",
+    "am": "John 10:1–15",
+    "pm": "2 Chronicles 2–3"
+  },
+  {
+    "day": 148,
+    "month_day": "May 28",
+    "am": "John 10:16–end",
+    "pm": "2 Chronicles 4–6"
+  },
+  {
+    "day": 149,
+    "month_day": "May 29",
+    "am": "John 11:1–15",
+    "pm": "2 Chronicles 7–8"
+  },
+  {
+    "day": 150,
+    "month_day": "May 30",
+    "am": "John 11:16–end",
+    "pm": "2 Chronicles 9–11"
+  },
+  {
+    "day": 151,
+    "month_day": "May 31",
+    "am": "John 12:1–15",
+    "pm": "2 Chronicles 12–13"
+  },
+  {
+    "day": 152,
+    "month_day": "Jun 01",
+    "am": "John 12:16–end",
+    "pm": "2 Chronicles 14–16"
+  },
+  {
+    "day": 153,
+    "month_day": "Jun 02",
+    "am": "John 13:1–15",
+    "pm": "2 Chronicles 17–18"
+  },
+  {
+    "day": 154,
+    "month_day": "Jun 03",
+    "am": "John 13:16–end",
+    "pm": "2 Chronicles 19–21"
+  },
+  {
+    "day": 155,
+    "month_day": "Jun 04",
+    "am": "John 14:1–15",
+    "pm": "2 Chronicles 22–23"
+  },
+  {
+    "day": 156,
+    "month_day": "Jun 05",
+    "am": "John 14:16–end",
+    "pm": "2 Chronicles 24–26"
+  },
+  {
+    "day": 157,
+    "month_day": "Jun 06",
+    "am": "John 15",
+    "pm": "2 Chronicles 27–28"
+  },
+  {
+    "day": 158,
+    "month_day": "Jun 07",
+    "am": "John 16:1–15",
+    "pm": "2 Chronicles 29–31"
+  },
+  {
+    "day": 159,
+    "month_day": "Jun 08",
+    "am": "John 16:16–end",
+    "pm": "2 Chronicles 32–33"
+  },
+  {
+    "day": 160,
+    "month_day": "Jun 09",
+    "am": "John 17:1–15",
+    "pm": "2 Chronicles 34–36"
+  },
+  {
+    "day": 161,
+    "month_day": "Jun 10",
+    "am": "John 17:16–end",
+    "pm": "Ezra 1–2"
+  },
+  {
+    "day": 162,
+    "month_day": "Jun 11",
+    "am": "John 18:1–15",
+    "pm": "Ezra 3–5"
+  },
+  {
+    "day": 163,
+    "month_day": "Jun 12",
+    "am": "John 18:16–end",
+    "pm": "Ezra 6–7"
+  },
+  {
+    "day": 164,
+    "month_day": "Jun 13",
+    "am": "John 19:1–15",
+    "pm": "Ezra 8–10"
+  },
+  {
+    "day": 165,
+    "month_day": "Jun 14",
+    "am": "John 19:16–end",
+    "pm": "Nehemiah 1–2"
+  },
+  {
+    "day": 166,
+    "month_day": "Jun 15",
+    "am": "John 20:1–15",
+    "pm": "Nehemiah 3–5"
+  },
+  {
+    "day": 167,
+    "month_day": "Jun 16",
+    "am": "John 20:16–end",
+    "pm": "Nehemiah 6–7"
+  },
+  {
+    "day": 168,
+    "month_day": "Jun 17",
+    "am": "John 21:1–15",
+    "pm": "Nehemiah 8–10"
+  },
+  {
+    "day": 169,
+    "month_day": "Jun 18",
+    "am": "John 21:16–end",
+    "pm": "Nehemiah 11–13"
+  },
+  {
+    "day": 170,
+    "month_day": "Jun 19",
+    "am": "Acts 1:1–15",
+    "pm": "Esther 1–2"
+  },
+  {
+    "day": 171,
+    "month_day": "Jun 20",
+    "am": "Acts 1:16–end",
+    "pm": "Esther 3–5"
+  },
+  {
+    "day": 172,
+    "month_day": "Jun 21",
+    "am": "Acts 2:1–15",
+    "pm": "Esther 6–7"
+  },
+  {
+    "day": 173,
+    "month_day": "Jun 22",
+    "am": "Acts 2:16–end",
+    "pm": "Esther 8–10"
+  },
+  {
+    "day": 174,
+    "month_day": "Jun 23",
+    "am": "Acts 3:1–15",
+    "pm": "Job 1–2"
+  },
+  {
+    "day": 175,
+    "month_day": "Jun 24",
+    "am": "Acts 3:16–end",
+    "pm": "Job 3–5"
+  },
+  {
+    "day": 176,
+    "month_day": "Jun 25",
+    "am": "Acts 4",
+    "pm": "Job 6–7"
+  },
+  {
+    "day": 177,
+    "month_day": "Jun 26",
+    "am": "Acts 5:1–15",
+    "pm": "Job 8–10"
+  },
+  {
+    "day": 178,
+    "month_day": "Jun 27",
+    "am": "Acts 5:16–end",
+    "pm": "Job 11–12"
+  },
+  {
+    "day": 179,
+    "month_day": "Jun 28",
+    "am": "Acts 6:1–15",
+    "pm": "Job 13–15"
+  },
+  {
+    "day": 180,
+    "month_day": "Jun 29",
+    "am": "Acts 6:16–end",
+    "pm": "Job 16–17"
+  },
+  {
+    "day": 181,
+    "month_day": "Jun 30",
+    "am": "Acts 7:1–15",
+    "pm": "Job 18–20"
+  },
+  {
+    "day": 182,
+    "month_day": "Jul 01",
+    "am": "Acts 7:16–end",
+    "pm": "Job 21–22"
+  },
+  {
+    "day": 183,
+    "month_day": "Jul 02",
+    "am": "Acts 8:1–15",
+    "pm": "Job 23–25"
+  },
+  {
+    "day": 184,
+    "month_day": "Jul 03",
+    "am": "Acts 8:16–end",
+    "pm": "Job 26–27"
+  },
+  {
+    "day": 185,
+    "month_day": "Jul 04",
+    "am": "Acts 9:1–15",
+    "pm": "Job 28–30"
+  },
+  {
+    "day": 186,
+    "month_day": "Jul 05",
+    "am": "Acts 9:16–end",
+    "pm": "Job 31–32"
+  },
+  {
+    "day": 187,
+    "month_day": "Jul 06",
+    "am": "Acts 10:1–15",
+    "pm": "Job 33–35"
+  },
+  {
+    "day": 188,
+    "month_day": "Jul 07",
+    "am": "Acts 10:16–end",
+    "pm": "Job 36–37"
+  },
+  {
+    "day": 189,
+    "month_day": "Jul 08",
+    "am": "Acts 11:1–15",
+    "pm": "Job 38–40"
+  },
+  {
+    "day": 190,
+    "month_day": "Jul 09",
+    "am": "Acts 11:16–end",
+    "pm": "Job 41–42"
+  },
+  {
+    "day": 191,
+    "month_day": "Jul 10",
+    "am": "Acts 12:1–15",
+    "pm": "Psalms 1–3"
+  },
+  {
+    "day": 192,
+    "month_day": "Jul 11",
+    "am": "Acts 12:16–end",
+    "pm": "Psalms 4–5"
+  },
+  {
+    "day": 193,
+    "month_day": "Jul 12",
+    "am": "Acts 13",
+    "pm": "Psalms 6–8"
+  },
+  {
+    "day": 194,
+    "month_day": "Jul 13",
+    "am": "Acts 14:1–15",
+    "pm": "Psalms 9–10"
+  },
+  {
+    "day": 195,
+    "month_day": "Jul 14",
+    "am": "Acts 14:16–end",
+    "pm": "Psalms 11–13"
+  },
+  {
+    "day": 196,
+    "month_day": "Jul 15",
+    "am": "Acts 15:1–15",
+    "pm": "Psalms 14–16"
+  },
+  {
+    "day": 197,
+    "month_day": "Jul 16",
+    "am": "Acts 15:16–end",
+    "pm": "Psalms 17–18"
+  },
+  {
+    "day": 198,
+    "month_day": "Jul 17",
+    "am": "Acts 16:1–15",
+    "pm": "Psalms 19–21"
+  },
+  {
+    "day": 199,
+    "month_day": "Jul 18",
+    "am": "Acts 16:16–end",
+    "pm": "Psalms 22–23"
+  },
+  {
+    "day": 200,
+    "month_day": "Jul 19",
+    "am": "Acts 17:1–15",
+    "pm": "Psalms 24–26"
+  },
+  {
+    "day": 201,
+    "month_day": "Jul 20",
+    "am": "Acts 17:16–end",
+    "pm": "Psalms 27–28"
+  },
+  {
+    "day": 202,
+    "month_day": "Jul 21",
+    "am": "Acts 18:1–15",
+    "pm": "Psalms 29–31"
+  },
+  {
+    "day": 203,
+    "month_day": "Jul 22",
+    "am": "Acts 18:16–end",
+    "pm": "Psalms 32–33"
+  },
+  {
+    "day": 204,
+    "month_day": "Jul 23",
+    "am": "Acts 19:1–15",
+    "pm": "Psalms 34–36"
+  },
+  {
+    "day": 205,
+    "month_day": "Jul 24",
+    "am": "Acts 19:16–end",
+    "pm": "Psalms 37–38"
+  },
+  {
+    "day": 206,
+    "month_day": "Jul 25",
+    "am": "Acts 20:1–15",
+    "pm": "Psalms 39–41"
+  },
+  {
+    "day": 207,
+    "month_day": "Jul 26",
+    "am": "Acts 20:16–end",
+    "pm": "Psalms 42–43"
+  },
+  {
+    "day": 208,
+    "month_day": "Jul 27",
+    "am": "Acts 21:1–15",
+    "pm": "Psalms 44–46"
+  },
+  {
+    "day": 209,
+    "month_day": "Jul 28",
+    "am": "Acts 21:16–end",
+    "pm": "Psalms 47–48"
+  },
+  {
+    "day": 210,
+    "month_day": "Jul 29",
+    "am": "Acts 22:1–15",
+    "pm": "Psalms 49–51"
+  },
+  {
+    "day": 211,
+    "month_day": "Jul 30",
+    "am": "Acts 22:16–end",
+    "pm": "Psalms 52–53"
+  },
+  {
+    "day": 212,
+    "month_day": "Jul 31",
+    "am": "Acts 23",
+    "pm": "Psalms 54–56"
+  },
+  {
+    "day": 213,
+    "month_day": "Aug 01",
+    "am": "Acts 24:1–15",
+    "pm": "Psalms 57–58"
+  },
+  {
+    "day": 214,
+    "month_day": "Aug 02",
+    "am": "Acts 24:16–end",
+    "pm": "Psalms 59–61"
+  },
+  {
+    "day": 215,
+    "month_day": "Aug 03",
+    "am": "Acts 25:1–15",
+    "pm": "Psalms 62–63"
+  },
+  {
+    "day": 216,
+    "month_day": "Aug 04",
+    "am": "Acts 25:16–end",
+    "pm": "Psalms 64–66"
+  },
+  {
+    "day": 217,
+    "month_day": "Aug 05",
+    "am": "Acts 26:1–15",
+    "pm": "Psalms 67–68"
+  },
+  {
+    "day": 218,
+    "month_day": "Aug 06",
+    "am": "Acts 26:16–end",
+    "pm": "Psalms 69–71"
+  },
+  {
+    "day": 219,
+    "month_day": "Aug 07",
+    "am": "Acts 27:1–15",
+    "pm": "Psalms 72–73"
+  },
+  {
+    "day": 220,
+    "month_day": "Aug 08",
+    "am": "Acts 27:16–end",
+    "pm": "Psalms 74–76"
+  },
+  {
+    "day": 221,
+    "month_day": "Aug 09",
+    "am": "Acts 28:1–15",
+    "pm": "Psalms 77–78"
+  },
+  {
+    "day": 222,
+    "month_day": "Aug 10",
+    "am": "Acts 28:16–end",
+    "pm": "Psalms 79–81"
+  },
+  {
+    "day": 223,
+    "month_day": "Aug 11",
+    "am": "Romans 1",
+    "pm": "Psalms 82–84"
+  },
+  {
+    "day": 224,
+    "month_day": "Aug 12",
+    "am": "Romans 2",
+    "pm": "Psalms 85–86"
+  },
+  {
+    "day": 225,
+    "month_day": "Aug 13",
+    "am": "Romans 3",
+    "pm": "Psalms 87–89"
+  },
+  {
+    "day": 226,
+    "month_day": "Aug 14",
+    "am": "Romans 4",
+    "pm": "Psalms 90–91"
+  },
+  {
+    "day": 227,
+    "month_day": "Aug 15",
+    "am": "Romans 5",
+    "pm": "Psalms 92–94"
+  },
+  {
+    "day": 228,
+    "month_day": "Aug 16",
+    "am": "Romans 6",
+    "pm": "Psalms 95–96"
+  },
+  {
+    "day": 229,
+    "month_day": "Aug 17",
+    "am": "Romans 7",
+    "pm": "Psalms 97–99"
+  },
+  {
+    "day": 230,
+    "month_day": "Aug 18",
+    "am": "Romans 8",
+    "pm": "Psalms 100–101"
+  },
+  {
+    "day": 231,
+    "month_day": "Aug 19",
+    "am": "Romans 9",
+    "pm": "Psalms 102–104"
+  },
+  {
+    "day": 232,
+    "month_day": "Aug 20",
+    "am": "Romans 10",
+    "pm": "Psalms 105–106"
+  },
+  {
+    "day": 233,
+    "month_day": "Aug 21",
+    "am": "Romans 11",
+    "pm": "Psalms 107–109"
+  },
+  {
+    "day": 234,
+    "month_day": "Aug 22",
+    "am": "Romans 12",
+    "pm": "Psalms 110–111"
+  },
+  {
+    "day": 235,
+    "month_day": "Aug 23",
+    "am": "Romans 13",
+    "pm": "Psalms 112–114"
+  },
+  {
+    "day": 236,
+    "month_day": "Aug 24",
+    "am": "Romans 14",
+    "pm": "Psalms 115–116"
+  },
+  {
+    "day": 237,
+    "month_day": "Aug 25",
+    "am": "Romans 15",
+    "pm": "Psalms 117–119"
+  },
+  {
+    "day": 238,
+    "month_day": "Aug 26",
+    "am": "Romans 16",
+    "pm": "Psalms 120–121"
+  },
+  {
+    "day": 239,
+    "month_day": "Aug 27",
+    "am": "1 Corinthians 1",
+    "pm": "Psalms 122–124"
+  },
+  {
+    "day": 240,
+    "month_day": "Aug 28",
+    "am": "1 Corinthians 2",
+    "pm": "Psalms 125–126"
+  },
+  {
+    "day": 241,
+    "month_day": "Aug 29",
+    "am": "1 Corinthians 3",
+    "pm": "Psalms 127–129"
+  },
+  {
+    "day": 242,
+    "month_day": "Aug 30",
+    "am": "1 Corinthians 4",
+    "pm": "Psalms 130–131"
+  },
+  {
+    "day": 243,
+    "month_day": "Aug 31",
+    "am": "1 Corinthians 5",
+    "pm": "Psalms 132–134"
+  },
+  {
+    "day": 244,
+    "month_day": "Sep 01",
+    "am": "1 Corinthians 6",
+    "pm": "Psalms 135–136"
+  },
+  {
+    "day": 245,
+    "month_day": "Sep 02",
+    "am": "1 Corinthians 7",
+    "pm": "Psalms 137–139"
+  },
+  {
+    "day": 246,
+    "month_day": "Sep 03",
+    "am": "1 Corinthians 8",
+    "pm": "Psalms 140–141"
+  },
+  {
+    "day": 247,
+    "month_day": "Sep 04",
+    "am": "1 Corinthians 9",
+    "pm": "Psalms 142–144"
+  },
+  {
+    "day": 248,
+    "month_day": "Sep 05",
+    "am": "1 Corinthians 10",
+    "pm": "Psalms 145–146"
+  },
+  {
+    "day": 249,
+    "month_day": "Sep 06",
+    "am": "1 Corinthians 11",
+    "pm": "Psalms 147–149"
+  },
+  {
+    "day": 250,
+    "month_day": "Sep 07",
+    "am": "1 Corinthians 12",
+    "pm": "Psalms 150 – Proverbs 1"
+  },
+  {
+    "day": 251,
+    "month_day": "Sep 08",
+    "am": "1 Corinthians 13",
+    "pm": "Proverbs 2–4"
+  },
+  {
+    "day": 252,
+    "month_day": "Sep 09",
+    "am": "1 Corinthians 14",
+    "pm": "Proverbs 5–7"
+  },
+  {
+    "day": 253,
+    "month_day": "Sep 10",
+    "am": "1 Corinthians 15",
+    "pm": "Proverbs 8–9"
+  },
+  {
+    "day": 254,
+    "month_day": "Sep 11",
+    "am": "1 Corinthians 16",
+    "pm": "Proverbs 10–12"
+  },
+  {
+    "day": 255,
+    "month_day": "Sep 12",
+    "am": "2 Corinthians 1",
+    "pm": "Proverbs 13–14"
+  },
+  {
+    "day": 256,
+    "month_day": "Sep 13",
+    "am": "2 Corinthians 2",
+    "pm": "Proverbs 15–17"
+  },
+  {
+    "day": 257,
+    "month_day": "Sep 14",
+    "am": "2 Corinthians 3",
+    "pm": "Proverbs 18–19"
+  },
+  {
+    "day": 258,
+    "month_day": "Sep 15",
+    "am": "2 Corinthians 4",
+    "pm": "Proverbs 20–22"
+  },
+  {
+    "day": 259,
+    "month_day": "Sep 16",
+    "am": "2 Corinthians 5",
+    "pm": "Proverbs 23–24"
+  },
+  {
+    "day": 260,
+    "month_day": "Sep 17",
+    "am": "2 Corinthians 6",
+    "pm": "Proverbs 25–27"
+  },
+  {
+    "day": 261,
+    "month_day": "Sep 18",
+    "am": "2 Corinthians 7",
+    "pm": "Proverbs 28–29"
+  },
+  {
+    "day": 262,
+    "month_day": "Sep 19",
+    "am": "2 Corinthians 8",
+    "pm": "Proverbs 30 – Ecclesiastes 1"
+  },
+  {
+    "day": 263,
+    "month_day": "Sep 20",
+    "am": "2 Corinthians 9",
+    "pm": "Ecclesiastes 2–3"
+  },
+  {
+    "day": 264,
+    "month_day": "Sep 21",
+    "am": "2 Corinthians 10",
+    "pm": "Ecclesiastes 4–6"
+  },
+  {
+    "day": 265,
+    "month_day": "Sep 22",
+    "am": "2 Corinthians 11",
+    "pm": "Ecclesiastes 7–8"
+  },
+  {
+    "day": 266,
+    "month_day": "Sep 23",
+    "am": "2 Corinthians 12",
+    "pm": "Ecclesiastes 9–11"
+  },
+  {
+    "day": 267,
+    "month_day": "Sep 24",
+    "am": "2 Corinthians 13",
+    "pm": "Ecclesiastes 12 – Song of Solomon 1"
+  },
+  {
+    "day": 268,
+    "month_day": "Sep 25",
+    "am": "Galatians 1",
+    "pm": "Song of Solomon 2–4"
+  },
+  {
+    "day": 269,
+    "month_day": "Sep 26",
+    "am": "Galatians 2",
+    "pm": "Song of Solomon 5–6"
+  },
+  {
+    "day": 270,
+    "month_day": "Sep 27",
+    "am": "Galatians 3",
+    "pm": "Song of Solomon 7 – Isaiah 1"
+  },
+  {
+    "day": 271,
+    "month_day": "Sep 28",
+    "am": "Galatians 4",
+    "pm": "Isaiah 2–3"
+  },
+  {
+    "day": 272,
+    "month_day": "Sep 29",
+    "am": "Galatians 5",
+    "pm": "Isaiah 4–6"
+  },
+  {
+    "day": 273,
+    "month_day": "Sep 30",
+    "am": "Galatians 6",
+    "pm": "Isaiah 7–8"
+  },
+  {
+    "day": 274,
+    "month_day": "Oct 01",
+    "am": "Ephesians 1",
+    "pm": "Isaiah 9–11"
+  },
+  {
+    "day": 275,
+    "month_day": "Oct 02",
+    "am": "Ephesians 2",
+    "pm": "Isaiah 12–13"
+  },
+  {
+    "day": 276,
+    "month_day": "Oct 03",
+    "am": "Ephesians 3",
+    "pm": "Isaiah 14–16"
+  },
+  {
+    "day": 277,
+    "month_day": "Oct 04",
+    "am": "Ephesians 4",
+    "pm": "Isaiah 17–18"
+  },
+  {
+    "day": 278,
+    "month_day": "Oct 05",
+    "am": "Ephesians 5",
+    "pm": "Isaiah 19–21"
+  },
+  {
+    "day": 279,
+    "month_day": "Oct 06",
+    "am": "Ephesians 6",
+    "pm": "Isaiah 22–24"
+  },
+  {
+    "day": 280,
+    "month_day": "Oct 07",
+    "am": "Philippians 1",
+    "pm": "Isaiah 25–26"
+  },
+  {
+    "day": 281,
+    "month_day": "Oct 08",
+    "am": "Philippians 2",
+    "pm": "Isaiah 27–29"
+  },
+  {
+    "day": 282,
+    "month_day": "Oct 09",
+    "am": "Philippians 3",
+    "pm": "Isaiah 30–31"
+  },
+  {
+    "day": 283,
+    "month_day": "Oct 10",
+    "am": "Philippians 4",
+    "pm": "Isaiah 32–34"
+  },
+  {
+    "day": 284,
+    "month_day": "Oct 11",
+    "am": "Colossians 1",
+    "pm": "Isaiah 35–36"
+  },
+  {
+    "day": 285,
+    "month_day": "Oct 12",
+    "am": "Colossians 2",
+    "pm": "Isaiah 37–39"
+  },
+  {
+    "day": 286,
+    "month_day": "Oct 13",
+    "am": "Colossians 3",
+    "pm": "Isaiah 40–41"
+  },
+  {
+    "day": 287,
+    "month_day": "Oct 14",
+    "am": "Colossians 4",
+    "pm": "Isaiah 42–44"
+  },
+  {
+    "day": 288,
+    "month_day": "Oct 15",
+    "am": "1 Thessalonians 1",
+    "pm": "Isaiah 45–46"
+  },
+  {
+    "day": 289,
+    "month_day": "Oct 16",
+    "am": "1 Thessalonians 2",
+    "pm": "Isaiah 47–49"
+  },
+  {
+    "day": 290,
+    "month_day": "Oct 17",
+    "am": "1 Thessalonians 3",
+    "pm": "Isaiah 50–51"
+  },
+  {
+    "day": 291,
+    "month_day": "Oct 18",
+    "am": "1 Thessalonians 4",
+    "pm": "Isaiah 52–54"
+  },
+  {
+    "day": 292,
+    "month_day": "Oct 19",
+    "am": "1 Thessalonians 5",
+    "pm": "Isaiah 55–56"
+  },
+  {
+    "day": 293,
+    "month_day": "Oct 20",
+    "am": "2 Thessalonians 1",
+    "pm": "Isaiah 57–59"
+  },
+  {
+    "day": 294,
+    "month_day": "Oct 21",
+    "am": "2 Thessalonians 2",
+    "pm": "Isaiah 60–61"
+  },
+  {
+    "day": 295,
+    "month_day": "Oct 22",
+    "am": "2 Thessalonians 3",
+    "pm": "Isaiah 62–64"
+  },
+  {
+    "day": 296,
+    "month_day": "Oct 23",
+    "am": "1 Timothy 1",
+    "pm": "Isaiah 65–66"
+  },
+  {
+    "day": 297,
+    "month_day": "Oct 24",
+    "am": "1 Timothy 2",
+    "pm": "Jeremiah 1–3"
+  },
+  {
+    "day": 298,
+    "month_day": "Oct 25",
+    "am": "1 Timothy 3",
+    "pm": "Jeremiah 4–5"
+  },
+  {
+    "day": 299,
+    "month_day": "Oct 26",
+    "am": "1 Timothy 4",
+    "pm": "Jeremiah 6–8"
+  },
+  {
+    "day": 300,
+    "month_day": "Oct 27",
+    "am": "1 Timothy 5",
+    "pm": "Jeremiah 9–10"
+  },
+  {
+    "day": 301,
+    "month_day": "Oct 28",
+    "am": "1 Timothy 6",
+    "pm": "Jeremiah 11–13"
+  },
+  {
+    "day": 302,
+    "month_day": "Oct 29",
+    "am": "2 Timothy 1",
+    "pm": "Jeremiah 14–15"
+  },
+  {
+    "day": 303,
+    "month_day": "Oct 30",
+    "am": "2 Timothy 2",
+    "pm": "Jeremiah 16–18"
+  },
+  {
+    "day": 304,
+    "month_day": "Oct 31",
+    "am": "2 Timothy 3",
+    "pm": "Jeremiah 19–20"
+  },
+  {
+    "day": 305,
+    "month_day": "Nov 01",
+    "am": "2 Timothy 4",
+    "pm": "Jeremiah 21–23"
+  },
+  {
+    "day": 306,
+    "month_day": "Nov 02",
+    "am": "Titus 1",
+    "pm": "Jeremiah 24–25"
+  },
+  {
+    "day": 307,
+    "month_day": "Nov 03",
+    "am": "Titus 2",
+    "pm": "Jeremiah 26–28"
+  },
+  {
+    "day": 308,
+    "month_day": "Nov 04",
+    "am": "Titus 3",
+    "pm": "Jeremiah 29–31"
+  },
+  {
+    "day": 309,
+    "month_day": "Nov 05",
+    "am": "Philemon 1",
+    "pm": "Jeremiah 32–33"
+  },
+  {
+    "day": 310,
+    "month_day": "Nov 06",
+    "am": "Hebrews 1",
+    "pm": "Jeremiah 34–36"
+  },
+  {
+    "day": 311,
+    "month_day": "Nov 07",
+    "am": "Hebrews 2",
+    "pm": "Jeremiah 37–38"
+  },
+  {
+    "day": 312,
+    "month_day": "Nov 08",
+    "am": "Hebrews 3",
+    "pm": "Jeremiah 39–41"
+  },
+  {
+    "day": 313,
+    "month_day": "Nov 09",
+    "am": "Hebrews 4",
+    "pm": "Jeremiah 42–43"
+  },
+  {
+    "day": 314,
+    "month_day": "Nov 10",
+    "am": "Hebrews 5",
+    "pm": "Jeremiah 44–46"
+  },
+  {
+    "day": 315,
+    "month_day": "Nov 11",
+    "am": "Hebrews 6",
+    "pm": "Jeremiah 47–48"
+  },
+  {
+    "day": 316,
+    "month_day": "Nov 12",
+    "am": "Hebrews 7",
+    "pm": "Jeremiah 49–51"
+  },
+  {
+    "day": 317,
+    "month_day": "Nov 13",
+    "am": "Hebrews 8",
+    "pm": "Jeremiah 52 – Lamentations 1"
+  },
+  {
+    "day": 318,
+    "month_day": "Nov 14",
+    "am": "Hebrews 9",
+    "pm": "Lamentations 2–4"
+  },
+  {
+    "day": 319,
+    "month_day": "Nov 15",
+    "am": "Hebrews 10",
+    "pm": "Lamentations 5 – Ezekiel 1"
+  },
+  {
+    "day": 320,
+    "month_day": "Nov 16",
+    "am": "Hebrews 11",
+    "pm": "Ezekiel 2–4"
+  },
+  {
+    "day": 321,
+    "month_day": "Nov 17",
+    "am": "Hebrews 12",
+    "pm": "Ezekiel 5–6"
+  },
+  {
+    "day": 322,
+    "month_day": "Nov 18",
+    "am": "Hebrews 13",
+    "pm": "Ezekiel 7–9"
+  },
+  {
+    "day": 323,
+    "month_day": "Nov 19",
+    "am": "James 1",
+    "pm": "Ezekiel 10–11"
+  },
+  {
+    "day": 324,
+    "month_day": "Nov 20",
+    "am": "James 2",
+    "pm": "Ezekiel 12–14"
+  },
+  {
+    "day": 325,
+    "month_day": "Nov 21",
+    "am": "James 3",
+    "pm": "Ezekiel 15–16"
+  },
+  {
+    "day": 326,
+    "month_day": "Nov 22",
+    "am": "James 4",
+    "pm": "Ezekiel 17–19"
+  },
+  {
+    "day": 327,
+    "month_day": "Nov 23",
+    "am": "James 5",
+    "pm": "Ezekiel 20–21"
+  },
+  {
+    "day": 328,
+    "month_day": "Nov 24",
+    "am": "1 Peter 1",
+    "pm": "Ezekiel 22–24"
+  },
+  {
+    "day": 329,
+    "month_day": "Nov 25",
+    "am": "1 Peter 2",
+    "pm": "Ezekiel 25–26"
+  },
+  {
+    "day": 330,
+    "month_day": "Nov 26",
+    "am": "1 Peter 3",
+    "pm": "Ezekiel 27–29"
+  },
+  {
+    "day": 331,
+    "month_day": "Nov 27",
+    "am": "1 Peter 4",
+    "pm": "Ezekiel 30–31"
+  },
+  {
+    "day": 332,
+    "month_day": "Nov 28",
+    "am": "1 Peter 5",
+    "pm": "Ezekiel 32–34"
+  },
+  {
+    "day": 333,
+    "month_day": "Nov 29",
+    "am": "2 Peter 1",
+    "pm": "Ezekiel 35–36"
+  },
+  {
+    "day": 334,
+    "month_day": "Nov 30",
+    "am": "2 Peter 2",
+    "pm": "Ezekiel 37–39"
+  },
+  {
+    "day": 335,
+    "month_day": "Dec 01",
+    "am": "2 Peter 3",
+    "pm": "Ezekiel 40–41"
+  },
+  {
+    "day": 336,
+    "month_day": "Dec 02",
+    "am": "1 John 1",
+    "pm": "Ezekiel 42–44"
+  },
+  {
+    "day": 337,
+    "month_day": "Dec 03",
+    "am": "1 John 2",
+    "pm": "Ezekiel 45–46"
+  },
+  {
+    "day": 338,
+    "month_day": "Dec 04",
+    "am": "1 John 3",
+    "pm": "Ezekiel 47–48"
+  },
+  {
+    "day": 339,
+    "month_day": "Dec 05",
+    "am": "1 John 4",
+    "pm": "Daniel 1–2"
+  },
+  {
+    "day": 340,
+    "month_day": "Dec 06",
+    "am": "1 John 5",
+    "pm": "Daniel 3–4"
+  },
+  {
+    "day": 341,
+    "month_day": "Dec 07",
+    "am": "2 John 1",
+    "pm": "Daniel 5–7"
+  },
+  {
+    "day": 342,
+    "month_day": "Dec 08",
+    "am": "3 John 1",
+    "pm": "Daniel 8–10"
+  },
+  {
+    "day": 343,
+    "month_day": "Dec 09",
+    "am": "Jude 1",
+    "pm": "Daniel 11–12"
+  },
+  {
+    "day": 344,
+    "month_day": "Dec 10",
+    "am": "Revelation 1",
+    "pm": "Hosea 1–4"
+  },
+  {
+    "day": 345,
+    "month_day": "Dec 11",
+    "am": "Revelation 2",
+    "pm": "Hosea 5–8"
+  },
+  {
+    "day": 346,
+    "month_day": "Dec 12",
+    "am": "Revelation 3",
+    "pm": "Hosea 9–11"
+  },
+  {
+    "day": 347,
+    "month_day": "Dec 13",
+    "am": "Revelation 4",
+    "pm": "Hosea 12–14"
+  },
+  {
+    "day": 348,
+    "month_day": "Dec 14",
+    "am": "Revelation 5",
+    "pm": "Joel 1–3"
+  },
+  {
+    "day": 349,
+    "month_day": "Dec 15",
+    "am": "Revelation 6",
+    "pm": "Amos 1–3"
+  },
+  {
+    "day": 350,
+    "month_day": "Dec 16",
+    "am": "Revelation 7",
+    "pm": "Amos 4–6"
+  },
+  {
+    "day": 351,
+    "month_day": "Dec 17",
+    "am": "Revelation 8",
+    "pm": "Amos 7–9"
+  },
+  {
+    "day": 352,
+    "month_day": "Dec 18",
+    "am": "Revelation 9",
+    "pm": "Obadiah 1"
+  },
+  {
+    "day": 353,
+    "month_day": "Dec 19",
+    "am": "Revelation 10",
+    "pm": "Jonah 1–4"
+  },
+  {
+    "day": 354,
+    "month_day": "Dec 20",
+    "am": "Revelation 11",
+    "pm": "Micah 1–3"
+  },
+  {
+    "day": 355,
+    "month_day": "Dec 21",
+    "am": "Revelation 12",
+    "pm": "Micah 4–5"
+  },
+  {
+    "day": 356,
+    "month_day": "Dec 22",
+    "am": "Revelation 13",
+    "pm": "Micah 6–7"
+  },
+  {
+    "day": 357,
+    "month_day": "Dec 23",
+    "am": "Revelation 14",
+    "pm": "Nahum 1–3"
+  },
+  {
+    "day": 358,
+    "month_day": "Dec 24",
+    "am": "Revelation 15",
+    "pm": "Habakkuk 1–3"
+  },
+  {
+    "day": 359,
+    "month_day": "Dec 25",
+    "am": "Revelation 16",
+    "pm": "Zephaniah 1–3"
+  },
+  {
+    "day": 360,
+    "month_day": "Dec 26",
+    "am": "Revelation 17",
+    "pm": "Haggai 1–2"
+  },
+  {
+    "day": 361,
+    "month_day": "Dec 27",
+    "am": "Revelation 18",
+    "pm": "Zechariah 1–4"
+  },
+  {
+    "day": 362,
+    "month_day": "Dec 28",
+    "am": "Revelation 19",
+    "pm": "Zechariah 5–8"
+  },
+  {
+    "day": 363,
+    "month_day": "Dec 29",
+    "am": "Revelation 20",
+    "pm": "Zechariah 9–12"
+  },
+  {
+    "day": 364,
+    "month_day": "Dec 30",
+    "am": "Revelation 21",
+    "pm": "Zechariah 13–14"
+  },
+  {
+    "day": 365,
+    "month_day": "Dec 31",
+    "am": "Revelation 22",
+    "pm": "Malachi 1–4"
+  }
+]
