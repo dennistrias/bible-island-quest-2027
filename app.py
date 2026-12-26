@@ -44,15 +44,22 @@ with st.sidebar:
         if new_team == "+ Create New Team":
             custom_team_name = st.text_input("New Team / Family Name:")
         new_role = st.radio("Role:", ["Member", "Team Leader"], horizontal=True)
+        new_pin = st.text_input("Create 4-Digit PIN:", max_chars=4, type="password", placeholder="e.g., 2027")
         if st.button("🚀 Join Quest"):
             clean_name = new_name.strip()
+            clean_pin = new_pin.strip()
             final_team = custom_team_name.strip() if new_team == "+ Create New Team" else new_team
-            if clean_name and final_team:
+            if not clean_name or not final_team:
+                st.warning("Please enter your name and select a team.")
+            elif not (clean_pin.isdigit() and len(clean_pin) == 4):
+                st.warning("Please enter a valid 4-digit numeric PIN (e.g., 2027).")
+            else:
                 if final_team not in db["teams"]:
                     db["teams"].append(final_team)
                 if final_team not in db["family_altar"]:
                     db["family_altar"][final_team] = []
                 db["users"][clean_name] = {
+                    "pin": clean_pin,
                     "team": final_team,
                     "role": new_role,
                     "theme": "👑 Royal Sapphire & Gold (Lively 3D)",
@@ -68,11 +75,25 @@ with st.sidebar:
                     "devotions": [],
                 }
                 save_db(db)
-                st.success(f"Welcome {clean_name} to {final_team}!")
+                st.success(f"Welcome {clean_name}! Remember your PIN: {clean_pin}")
                 st.rerun()
 
     u = db["users"][selected_user]
     st.markdown(f"**Team:** `{u['team']}`  |  **Role:** `{u['role']}`")
+
+    with st.expander("🔑 Change My 4-Digit PIN"):
+        cur_p = st.text_input("Current PIN:", max_chars=4, type="password", key="cur_pin_in")
+        nxt_p = st.text_input("New 4-Digit PIN:", max_chars=4, type="password", key="nxt_pin_in")
+        if st.button("Update PIN"):
+            saved_pin = str(u.get("pin", "1234"))
+            if cur_p != saved_pin:
+                st.error("Incorrect current PIN.")
+            elif not (nxt_p.isdigit() and len(nxt_p) == 4):
+                st.warning("New PIN must be exactly 4 digits.")
+            else:
+                u["pin"] = nxt_p
+                save_db(db)
+                st.success("PIN updated successfully!")
     st.divider()
 
     # 2. Custom Theme & Color Personalization
@@ -112,6 +133,32 @@ with st.sidebar:
 apply_3d_theme(theme_cfg, font_px)
 inject_audio_engine(bgm_on, sfx_on, play_victory=st.session_state["victory_trigger"])
 st.session_state["victory_trigger"] = False
+# ==============================================================================
+# 4-DIGIT PROFILE PIN LOCK SCREEN
+# ==============================================================================
+if "unlocked_profiles" not in st.session_state:
+    st.session_state["unlocked_profiles"] = set()
+
+expected_pin = str(u.get("pin", "1234"))
+if selected_user not in st.session_state["unlocked_profiles"]:
+    st.markdown(f"""
+    <div class="card-3d" style="max-width: 480px; margin: 40px auto; text-align: center;">
+        <h2>🔒 Profile Locked: {selected_user}</h2>
+        <p>Enter your <b>4-digit PIN</b> to access your Devotion & Family Altar Quest.</p>
+        <p style="font-size: 0.85em; opacity: 0.75;">(Default PIN for pre-loaded family accounts is <b>1234</b> — change it in the sidebar anytime!)</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    c_pad1, c_pin, c_pad2 = st.columns([1, 1.2, 1])
+    with c_pin:
+        entered_pin = st.text_input("4-Digit PIN:", max_chars=4, type="password", key=f"pin_gate_{selected_user}")
+        if st.button("🔓 Unlock My Quest", use_container_width=True):
+            if entered_pin == expected_pin:
+                st.session_state["unlocked_profiles"].add(selected_user)
+                st.rerun()
+            else:
+                st.error("❌ Incorrect PIN. Please try again.")
+    st.stop()
 
 # ==============================================================================
 # TOP 3D HERO BANNER & LEVEL PROGRESS

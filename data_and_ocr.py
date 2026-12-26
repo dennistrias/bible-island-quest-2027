@@ -63,6 +63,7 @@ def default_db():
         "teams": DEFAULT_TEAMS,
         "users": {
             "Pastor & Dad": {
+                "pin": "1234",
                 "team": "Trias Family",
                 "role": "Team Leader",
                 "theme": "👑 Royal Sapphire & Gold (Lively 3D)",
@@ -78,6 +79,7 @@ def default_db():
                 "devotions": [],
             },
             "Julie Ann": {
+                "pin": "1234",
                 "team": "Trias Family",
                 "role": "Team Leader",
                 "theme": "🌹 Rose & Terracotta (Warm Family)",
@@ -93,6 +95,7 @@ def default_db():
                 "devotions": [],
             },
             "Althea Sofia": {
+                "pin": "1234",
                 "team": "Trias Family",
                 "role": "Member",
                 "theme": "💜 Lavender Grace (Gentle)",
@@ -108,6 +111,7 @@ def default_db():
                 "devotions": [],
             },
             "Chaniel Sebastian": {
+                "pin": "1234",
                 "team": "Trias Family",
                 "role": "Member",
                 "theme": "🌌 Midnight Neon (RPG Gamer)",
@@ -123,6 +127,7 @@ def default_db():
                 "devotions": [],
             },
             "Amira Cassandra": {
+                "pin": "1234",
                 "team": "Trias Family",
                 "role": "Member",
                 "theme": "🌅 Sunrise Coral & Peach (Joyful)",
@@ -138,6 +143,7 @@ def default_db():
                 "devotions": [],
             },
             "Lolo & Lola": {
+                "pin": "1234",
                 "team": "Trias Family",
                 "role": "Member",
                 "theme": "☀️ Warm Honey & Sage (Homey)",
