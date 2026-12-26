@@ -181,11 +181,12 @@ st.progress(xp_in_lvl / 250.0, text=f"Level {level} Progress: {xp_in_lvl} / 250 
 # ==============================================================================
 # MAIN NAVIGATION TABS
 # ==============================================================================
-tab1, tab2, tab3, tab4, tab5 = st.tabs([
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
     "📖 Daily Devotion & OCR",
     "🏡 Family Altar",
     "🏆 Badges & Trophies",
     "👥 Team Leader Board",
+    "🏅 Church Leaderboard",
     "📜 2027 Year-End Summary"
 ])
 
@@ -449,6 +450,114 @@ with tab4:
                 📅 Last Check-In: <b>{last_dev}</b>
             </div>
             """, unsafe_allow_html=True)
+# ------------------------------------------------------------------------------
+# TAB 6: CHURCH-WIDE TEAM & FAMILY LEADERBOARD (RCC ISLAND PARK)
+# ------------------------------------------------------------------------------
+with tab6:
+    st.markdown("### 🏅 RCC Island Park — Church-Wide Team & Family Leaderboard")
+    st.caption("Teams earn points from every member's daily devotions, badges, and Family Altar sessions (+100 Team Bonus XP per Altar)!")
+
+    leaderboard_rows = []
+    for t_name in db.get("teams", []):
+        t_members = [info for info in db.get("users", {}).values() if info.get("team") == t_name]
+        member_count = len(t_members)
+        member_xp = sum(m.get("xp", 0) for m in t_members)
+        altar_count = len(db.get("family_altar", {}).get(t_name, []))
+        total_dev_days = sum(m.get("devotion_days", 0) for m in t_members)
+        total_badges = sum(len(m.get("badges", [])) for m in t_members)
+
+        # Total Team Score includes +100 Team Bonus XP per Family Altar session
+        team_score = member_xp + (altar_count * 100)
+        avg_xp = int(team_score / member_count) if member_count > 0 else 0
+
+        leaderboard_rows.append({
+            "team": t_name,
+            "members": member_count,
+            "score": team_score,
+            "avg_xp": avg_xp,
+            "dev_days": total_dev_days,
+            "altars": altar_count,
+            "badges": total_badges,
+        })
+
+    # Sort highest Team Score first
+    leaderboard_rows.sort(key=lambda x: x["score"], reverse=True)
+    top_score = max((r["score"] for r in leaderboard_rows), default=1)
+
+    rank_medals = ["🥇 1ST PLACE", "🥈 2ND PLACE", "🥉 3RD PLACE"]
+    for idx, row in enumerate(leaderboard_rows):
+        medal = rank_medals[idx] if idx < 3 else f"#{idx + 1} RANK"
+        is_my_team = " ⭐ (YOUR TEAM)" if row["team"] == u["team"] else ""
+        card_class = "badge-unlocked" if idx == 0 else "card-3d"
+
+        st.markdown(f"""
+        <div class="{card_class}" style="text-align: left;">
+            <h3>{medal} — {row['team']}{is_my_team}</h3>
+            <p>
+                ⚡ <b>Total Team Score: {row['score']:,} XP</b> &nbsp;|&nbsp;
+                👥 Members: <b>{row['members']}</b> &nbsp;|&nbsp;
+                📊 Avg/Member: <b>{row['avg_xp']:,} XP</b><br>
+                🔥 Combined Devotion Days: <b>{row['dev_days']}</b> &nbsp;|&nbsp;
+                🏡 Family Altars: <b>{row['altars']}</b> &nbsp;|&nbsp;
+                🏆 Badges: <b>{row['badges']}</b>
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+        st.progress(min(1.0, row["score"] / top_score))
+
+    st.divider()
+    st.markdown("### 🌟 Top 5 Individual Quest Heroes (Across All Teams)")
+    all_heroes = [
+        (name, info.get("team", ""), info.get("xp", 0), info.get("devotion_days", 0))
+        for name, info in db.get("users", {}).items()
+    ]
+    all_heroes.sort(key=lambda x: x[2], reverse=True)
+
+    for rank_i, (h_name, h_team, h_xp, h_days) in enumerate(all_heroes[:5], 1):
+        h_lvl = (h_xp // 250) + 1
+        st.markdown(f"""
+        <div class="card-3d" style="padding: 12px 18px;">
+            <b>#{rank_i} {h_name}</b> ({h_team}) — <b>Level {h_lvl} ({h_xp:,} XP)</b> &nbsp;|&nbsp; 🔥 <b>{h_days} Devotion Days</b>
+        </div>
+        """, unsafe_allow_html=True)
+    st.divider()
+    st.markdown("### 📲 Wednesday Prayer Night Announcement — Join & Form Your Team!")
+
+    APP_PUBLIC_URL = "https://bible-island-quest-2027-ztfmcztksh2wgxu4j4zm.streamlit.app/"
+
+    qr_col, guide_col = st.columns([1.2, 2])
+    with qr_col:
+        try:
+            import io
+            import qrcode
+            qr = qrcode.QRCode(version=1, box_size=8, border=2)
+            qr.add_data(APP_PUBLIC_URL)
+            qr.make(fit=True)
+            qr_img = qr.make_image(fill_color="#0F172A", back_color="#FFFFFF").convert("RGB")
+            buf = io.BytesIO()
+            qr_img.save(buf, format="PNG")
+            st.image(buf.getvalue(), caption="Scan to Join Bible Island Quest 2027", use_container_width=True)
+            st.download_button(
+                label="🖨️ Download Printable QR Code (.png)",
+                data=buf.getvalue(),
+                file_name="RCC_Island_Park_Bible_Quest_QR.png",
+                mime="image/png",
+                use_container_width=True,
+            )
+        except ImportError:
+            st.info(f"Share this link with RCC Island Park:\n\n{APP_PUBLIC_URL}")
+
+    with guide_col:
+        st.markdown(f"""
+        <div class="card-3d" style="text-align: left;">
+            <h3>🚀 3-Step Quick Start for Cell Leaders & Families</h3>
+            <p>
+                <b>1. Scan the QR Code</b> (or open <code>{APP_PUBLIC_URL}</code>) and tap <b>Add to Home Screen</b>.<br><br>
+                <b>2. Form Your Family or Cell Team:</b> Open the left sidebar → tap <b>➕ New Member / Family Sign-Up</b> → pick an existing team or select <b>+ Create New Team</b> (e.g., <i>"Dela Cruz Family"</i> or <i>"Men's Cell 2"</i>) and set your <b>4-digit PIN</b>.<br><br>
+                <b>3. Check In Together All Year:</b> Log your <b>AM (New Testament)</b> & <b>PM (Old Testament)</b> readings, scan notebook photos, and record weekly <b>Family Altars</b> to climb the RCC Island Park Leaderboard!
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
 
 # ------------------------------------------------------------------------------
 # TAB 5: 2027 YEAR-END SPIRITUAL & FAMILY ALTAR SUMMARY
