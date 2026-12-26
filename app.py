@@ -483,6 +483,8 @@ with tab6:
     # Sort highest Team Score first
     leaderboard_rows.sort(key=lambda x: x["score"], reverse=True)
     top_score = max((r["score"] for r in leaderboard_rows), default=1)
+    if top_score <= 0:
+        top_score = 1
 
     rank_medals = ["🥇 1ST PLACE", "🥈 2ND PLACE", "🥉 3RD PLACE"]
     for idx, row in enumerate(leaderboard_rows):
