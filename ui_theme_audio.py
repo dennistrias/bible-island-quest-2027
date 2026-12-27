@@ -46,7 +46,6 @@ def apply_3d_theme(theme_cfg: dict, font_px: int):
 
     css = f"""
     <style>
-    /* Global Accessible Font Scaling (Grandma & Grandpa Friendly!) */
     html, body, [class*="css"], .stMarkdown, p, label, li, span, div {{
         font-size: {font_px}px !important;
         color: {txt};
@@ -55,11 +54,8 @@ def apply_3d_theme(theme_cfg: dict, font_px: int):
     h2 {{ font-size: {int(font_px * 1.45)}px !important; color: {pri} !important; }}
     h3 {{ font-size: {int(font_px * 1.2)}px !important; color: {acc} !important; }}
 
-    .stApp {{
-        background-color: {bg};
-    }}
+    .stApp {{ background-color: {bg}; }}
 
-    /* 3D Raised Card Containers */
     .card-3d {{
         background: {card};
         border: 2px solid {pri};
@@ -69,11 +65,8 @@ def apply_3d_theme(theme_cfg: dict, font_px: int):
         box-shadow: 0 8px 0 {shd}, 0 14px 24px rgba(0,0,0,0.12);
         transition: transform 0.15s ease;
     }}
-    .card-3d:hover {{
-        transform: translateY(-2px);
-    }}
+    .card-3d:hover {{ transform: translateY(-2px); }}
 
-    /* 3D Glossy Tactile Buttons */
     .stButton > button {{
         background: linear-gradient(180deg, {pri} 0%, {acc} 140%) !important;
         color: #FFFFFF !important;
@@ -85,16 +78,9 @@ def apply_3d_theme(theme_cfg: dict, font_px: int):
         box-shadow: 0 6px 0 {shd}, 0 10px 16px rgba(0,0,0,0.18) !important;
         transition: all 0.1s ease !important;
     }}
-    .stButton > button:hover {{
-        transform: translateY(-2px) !important;
-        filter: brightness(1.07);
-    }}
-    .stButton > button:active {{
-        transform: translateY(4px) !important;
-        box-shadow: 0 2px 0 {shd} !important;
-    }}
+    .stButton > button:hover {{ transform: translateY(-2px) !important; filter: brightness(1.07); }}
+    .stButton > button:active {{ transform: translateY(4px) !important; box-shadow: 0 2px 0 {shd} !important; }}
 
-    /* 3D Badge Shields */
     .badge-unlocked {{
         background: linear-gradient(145deg, {card}, {bg});
         border: 3px solid {acc};
@@ -114,7 +100,6 @@ def apply_3d_theme(theme_cfg: dict, font_px: int):
         margin-bottom: 12px;
     }}
 
-    /* Larger Inputs & Textareas for Easy Reading */
     textarea, input {{
         font-size: {font_px}px !important;
         border-radius: 12px !important;
@@ -124,30 +109,22 @@ def apply_3d_theme(theme_cfg: dict, font_px: int):
     """
     st.markdown(css, unsafe_allow_html=True)
 
-def inject_audio_engine(bgm_enabled: bool, sfx_enabled: bool, play_victory: bool = False):
-    """
-    Web Audio API Engine:
-    - Gentle, peaceful Scripture-reading ambient pad loop (when BGM is ON)
-    - Tactile click chime on every button press (when SFX is ON)
-    - Joyful victory fanfare when a badge or level-up is unlocked!
-    """
-    bgm_js = "true" if bgm_enabled else "false"
+def inject_audio_engine(bgm_style: str, sfx_enabled: bool, play_victory: bool = False):
+    mode_js = "piano" if "Piano" in bgm_style else ("musicbox" if "Music Box" in bgm_style else "off")
     sfx_js = "true" if sfx_enabled else "false"
     vic_js = "true" if play_victory else "false"
 
     html = f"""
     <script>
     (function() {{
-        const bgmOn = {bgm_js};
+        const bgmMode = "{mode_js}";
         const sfxOn = {sfx_js};
         const playVictory = {vic_js};
         const parentWin = window.parent;
 
         if (!parentWin._altarAudioCtx) {{
             const AudioCtx = parentWin.AudioContext || parentWin.webkitAudioContext;
-            if (AudioCtx) {{
-                parentWin._altarAudioCtx = new AudioCtx();
-            }}
+            if (AudioCtx) parentWin._altarAudioCtx = new AudioCtx();
         }}
         const ctx = parentWin._altarAudioCtx;
         if (!ctx) return;
@@ -156,88 +133,91 @@ def inject_audio_engine(bgm_enabled: bool, sfx_enabled: bool, play_victory: bool
             if (ctx.state === 'suspended') ctx.resume();
         }}
 
-        // 1. Tactile Button Click Sound
+        function playPianoNote(freq, time, dur, vol, waveType) {{
+            const osc1 = ctx.createOscillator();
+            const osc2 = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc1.type = waveType || 'triangle';
+            osc2.type = 'sine';
+            osc1.frequency.setValueAtTime(freq, time);
+            osc2.frequency.setValueAtTime(freq * 2, time);
+
+            const subGain = ctx.createGain();
+            subGain.gain.setValueAtTime(0.25, time);
+            osc2.connect(subGain);
+
+            gain.gain.setValueAtTime(0.001, time);
+            gain.gain.linearRampToValueAtTime(vol, time + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0008, time + dur);
+
+            osc1.connect(gain);
+            subGain.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc1.start(time);
+            osc2.start(time);
+            osc1.stop(time + dur + 0.05);
+            osc2.stop(time + dur + 0.05);
+        }}
+
         function playClick() {{
             if (!sfxOn) return;
             resumeCtx();
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(520, ctx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.07);
-            gain.gain.setValueAtTime(0.12, ctx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start();
-            osc.stop(ctx.currentTime + 0.08);
+            playPianoNote(783.99, ctx.currentTime, 0.11, 0.12, 'triangle');
         }}
 
-        // Attach click listener to parent document buttons once
         if (!parentWin._altarClickBound) {{
             parentWin.document.addEventListener('click', function(e) {{
-                if (e.target.closest('button')) {{
-                    playClick();
-                }}
+                if (e.target.closest('button')) playClick();
             }}, true);
             parentWin._altarClickBound = true;
         }}
 
-        // 2. Celebratory Victory Fanfare (Badge / Streak Milestone!)
         if (playVictory && sfxOn) {{
             resumeCtx();
-            const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 - E5 - G5 - C6
-            notes.forEach((freq, i) => {{
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                const t0 = ctx.currentTime + i * 0.11;
-                osc.frequency.setValueAtTime(freq, t0);
-                gain.gain.setValueAtTime(0.18, t0);
-                gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.45);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start(t0);
-                osc.stop(t0 + 0.46);
+            const fanfare = [587.33, 739.99, 880.00, 1174.66, 1479.98];
+            fanfare.forEach((f, idx) => {{
+                playPianoNote(f, ctx.currentTime + idx * 0.09, 0.65, 0.16, 'triangle');
             }});
         }}
 
-        // 3. Peaceful Ambient Scripture Reading BGM (Warm Major9 Pad Chords)
         if (parentWin._altarBgmTimer) {{
             clearInterval(parentWin._altarBgmTimer);
             parentWin._altarBgmTimer = null;
         }}
 
-        function playWarmChord() {{
-            if (!bgmOn) return;
+        const melodyD = [
+            [146.83, 369.99], [0, 440.00], [0, 587.33], [0, 659.25],
+            [0, 739.99], [0, 880.00], [0, 587.33], [0, 440.00],
+            [138.59, 329.63], [0, 440.00], [0, 554.37], [0, 659.25],
+            [0, 739.99], [0, 659.25], [0, 554.37], [0, 440.00],
+            [123.47, 293.66], [0, 369.99], [0, 440.00], [0, 587.33],
+            [0, 659.25], [0, 739.99], [0, 587.33], [0, 440.00],
+            [98.00, 246.94], [0, 293.66], [0, 369.99], [0, 440.00],
+            [0, 493.88], [0, 440.00], [0, 369.99], [0, 293.66]
+        ];
+
+        function tickMelody() {{
+            if (bgmMode === "off") return;
             resumeCtx();
-            const chords = [
-                [261.63, 329.63, 392.00, 493.88], // Cmaj7
-                [220.00, 261.63, 329.63, 392.00], // Am7
-                [174.61, 220.00, 261.63, 329.63], // Fmaj7
-                [196.00, 246.94, 293.66, 392.00], // G6
-            ];
-            const idx = (parentWin._chordStep || 0) % chords.length;
-            parentWin._chordStep = idx + 1;
-            chords[idx].forEach((freq) => {{
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                const now = ctx.currentTime;
-                osc.frequency.setValueAtTime(freq, now);
-                gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(0.035, now + 1.2);
-                gain.gain.exponentialRampToValueAtTime(0.0008, now + 4.4);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start(now);
-                osc.stop(now + 4.5);
-            }});
+            const step = (parentWin._melodyStep || 0) % melodyD.length;
+            parentWin._melodyStep = step + 1;
+            const [bass, treble] = melodyD[step];
+            const now = ctx.currentTime;
+            const mult = (bgmMode === "musicbox") ? 2.0 : 1.0;
+            const wave = (bgmMode === "musicbox") ? 'sine' : 'triangle';
+
+            if (bass > 0 && bgmMode === "piano") {{
+                playPianoNote(bass, now, 2.6, 0.055, 'sine');
+            }}
+            if (treble > 0) {{
+                playPianoNote(treble * mult, now, 1.35, 0.055, wave);
+            }}
         }}
 
-        if (bgmOn) {{
-            playWarmChord();
-            parentWin._altarBgmTimer = setInterval(playWarmChord, 4200);
+        if (bgmMode !== "off") {{
+            tickMelody();
+            parentWin._altarBgmTimer = setInterval(tickMelody, 380);
         }}
     }})();
     </script>

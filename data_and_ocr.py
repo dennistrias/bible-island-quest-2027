@@ -20,14 +20,18 @@ APP_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_FILE = os.path.join(APP_DIR, "bible_island_quest_db.json")
 BIBLE_FILE = os.path.join(APP_DIR, "g12_bible_plan_365.json")
 
+FIREBASE_DB_URL = "https://bible-island-quest-2027-default-rtdb.asia-southeast1.firebasedatabase.app"
+SSL_CTX = ssl._create_unverified_context()
+
 BADGES = [
     ("first_step", "🌱 First Step of Faith", "Complete your very first Devotion check-in"),
-    ("dawn_watchman", "🌅 7-Day Dawn Watchman", "Log 7 days of Bible reading & devotion"),
+    ("dawn_watchman", "🌅 7-Day Dawn Watchman", "Reach a 7-day Devotion Streak"),
     ("faithful_scribe", "✍️ 30-Day Faithful Scribe", "Complete 30 days of personal devotion journals"),
     ("notebook_scanner", "📸 Notebook Scribe", "Scan & save a handwritten notebook photo via OCR"),
+    ("intercessor", "🙏 Faithful Intercessor", "Pray for 5+ requests on the Prayer Request Board"),
     ("altar_builder", "🏡 Family Altar Builder", "Complete 5 Family Altar sessions with your household"),
     ("altar_pillar", "🔥 52-Week Altar Pillar", "Complete 52 Family Altar sessions in 2027"),
-    ("answered_prayer", "🙌 Testimony Keeper", "Record an Answered Prayer in your Family Altar"),
+    ("answered_prayer", "🙌 Testimony Keeper", "Record an Answered Prayer in Family Altar or Prayer Board"),
     ("nt_explorer", "📖 New Testament Explorer", "Log 100+ AM New Testament readings"),
     ("ot_explorer", "📜 Old Testament Explorer", "Log 100+ PM Old Testament readings"),
     ("island_champion", "👑 Bible Island Champion", "Reach Level 10 (2,500+ XP) in 2027"),
@@ -58,142 +62,87 @@ def get_reading_day(plan_list, day_num):
         return item["day"], item["month_day"], item["am"], item["pm"]
     return d, f"Day {d}", "Matthew 1", "Genesis 1–3"
 
+def _new_user_template(team, role, theme, pri, acc, font_size):
+    return {
+        "pin": "1234",
+        "team": team,
+        "role": role,
+        "theme": theme,
+        "custom_primary": pri,
+        "custom_accent": acc,
+        "font_size": font_size,
+        "xp": 0,
+        "devotion_days": 0,
+        "streak": 0,
+        "last_checkin_date": "",
+        "grace_month": "",
+        "am_count": 0,
+        "pm_count": 0,
+        "ocr_scans": 0,
+        "prayers_offered": 0,
+        "badges": [],
+        "devotions": [],
+    }
+
 def default_db():
     return {
         "teams": DEFAULT_TEAMS,
         "users": {
-            "Pastor & Dad": {
-                "pin": "1234",
-                "team": "Trias Family",
-                "role": "Team Leader",
-                "theme": "👑 Royal Sapphire & Gold (Lively 3D)",
-                "custom_primary": "#1D4ED8",
-                "custom_accent": "#F59E0B",
-                "font_size": 17,
-                "xp": 0,
-                "devotion_days": 0,
-                "am_count": 0,
-                "pm_count": 0,
-                "ocr_scans": 0,
-                "badges": [],
-                "devotions": [],
-            },
-            "Julie Ann": {
-                "pin": "1234",
-                "team": "Trias Family",
-                "role": "Team Leader",
-                "theme": "🌹 Rose & Terracotta (Warm Family)",
-                "custom_primary": "#BE123C",
-                "custom_accent": "#D97706",
-                "font_size": 17,
-                "xp": 0,
-                "devotion_days": 0,
-                "am_count": 0,
-                "pm_count": 0,
-                "ocr_scans": 0,
-                "badges": [],
-                "devotions": [],
-            },
-            "Althea Sofia": {
-                "pin": "1234",
-                "team": "Trias Family",
-                "role": "Member",
-                "theme": "💜 Lavender Grace (Gentle)",
-                "custom_primary": "#7C3AED",
-                "custom_accent": "#DB2777",
-                "font_size": 16,
-                "xp": 0,
-                "devotion_days": 0,
-                "am_count": 0,
-                "pm_count": 0,
-                "ocr_scans": 0,
-                "badges": [],
-                "devotions": [],
-            },
-            "Chaniel Sebastian": {
-                "pin": "1234",
-                "team": "Trias Family",
-                "role": "Member",
-                "theme": "🌌 Midnight Neon (RPG Gamer)",
-                "custom_primary": "#38BDF8",
-                "custom_accent": "#FBBF24",
-                "font_size": 16,
-                "xp": 0,
-                "devotion_days": 0,
-                "am_count": 0,
-                "pm_count": 0,
-                "ocr_scans": 0,
-                "badges": [],
-                "devotions": [],
-            },
-            "Amira Cassandra": {
-                "pin": "1234",
-                "team": "Trias Family",
-                "role": "Member",
-                "theme": "🌅 Sunrise Coral & Peach (Joyful)",
-                "custom_primary": "#EA580C",
-                "custom_accent": "#E11D48",
-                "font_size": 16,
-                "xp": 0,
-                "devotion_days": 0,
-                "am_count": 0,
-                "pm_count": 0,
-                "ocr_scans": 0,
-                "badges": [],
-                "devotions": [],
-            },
-            "Lolo & Lola": {
-                "pin": "1234",
-                "team": "Trias Family",
-                "role": "Member",
-                "theme": "☀️ Warm Honey & Sage (Homey)",
-                "custom_primary": "#4D7C5F",
-                "custom_accent": "#D97706",
-                "font_size": 22,
-                "xp": 0,
-                "devotion_days": 0,
-                "am_count": 0,
-                "pm_count": 0,
-                "ocr_scans": 0,
-                "badges": [],
-                "devotions": [],
-            },
+            "Pastor & Dad": _new_user_template("Trias Family", "Team Leader", "👑 Royal Sapphire & Gold (Lively 3D)", "#1D4ED8", "#F59E0B", 17),
+            "Julie Ann": _new_user_template("Trias Family", "Team Leader", "🌹 Rose & Terracotta (Warm Family)", "#BE123C", "#D97706", 17),
+            "Althea Sofia": _new_user_template("Trias Family", "Member", "💜 Lavender Grace (Gentle)", "#7C3AED", "#DB2777", 16),
+            "Chaniel Sebastian": _new_user_template("Trias Family", "Member", "🌌 Midnight Neon (RPG Gamer)", "#38BDF8", "#FBBF24", 16),
+            "Amira Cassandra": _new_user_template("Trias Family", "Member", "🌅 Sunrise Coral & Peach (Joyful)", "#EA580C", "#E11D48", 16),
+            "Lolo & Lola": _new_user_template("Trias Family", "Member", "☀️ Warm Honey & Sage (Homey)", "#4D7C5F", "#D97706", 22),
         },
         "family_altar": {
             "Trias Family": []
         },
+        "prayer_board": [],
     }
 
-FIREBASE_DB_URL = "https://bible-island-quest-2027-default-rtdb.asia-southeast1.firebasedatabase.app"
-SSL_CTX = ssl._create_unverified_context()
-
+def _normalize_db(raw):
+    base = default_db()
+    if not raw or not isinstance(raw, dict):
+        return base
+    if "teams" in raw and isinstance(raw["teams"], list):
+        base["teams"] = raw["teams"]
+    if "users" in raw and isinstance(raw["users"], dict):
+        for uname, uinfo in raw["users"].items():
+            if isinstance(uinfo, dict):
+                uinfo.setdefault("pin", "1234")
+                uinfo.setdefault("streak", 0)
+                uinfo.setdefault("last_checkin_date", "")
+                uinfo.setdefault("grace_month", "")
+                uinfo.setdefault("prayers_offered", 0)
+                uinfo.setdefault("devotions", [])
+                uinfo.setdefault("badges", [])
+                base["users"][uname] = uinfo
+    if "family_altar" in raw and isinstance(raw["family_altar"], dict):
+        base["family_altar"] = raw["family_altar"]
+    if "prayer_board" in raw and isinstance(raw["prayer_board"], list):
+        base["prayer_board"] = raw["prayer_board"]
+    return base
 def load_db():
     try:
         url = f"{FIREBASE_DB_URL.rstrip('/')}/quest_data.json"
         with urllib.request.urlopen(url, timeout=8, context=SSL_CTX) as resp:
             cloud_data = json.loads(resp.read().decode("utf-8"))
         if cloud_data and isinstance(cloud_data, dict):
-            base = default_db()
-            for k, v in base.items():
-                if isinstance(v, dict) and k in cloud_data:
-                    base[k].update(cloud_data[k])
-                elif k in cloud_data:
-                    base[k] = cloud_data[k]
-            for u_info in base.get("users", {}).values():
-                u_info.setdefault("devotions", [])
-                u_info.setdefault("badges", [])
-            return base
+            return _normalize_db(cloud_data)
     except Exception as exc:
         print("FIREBASE LOAD ERROR:", exc)
+
     if os.path.exists(DB_FILE):
         try:
             with open(DB_FILE, "r", encoding="utf-8") as f:
-                return json.load(f)
+                return _normalize_db(json.load(f))
         except Exception:
             pass
     db = default_db()
     save_db(db)
     return db
+
 def _sanitize_firebase_keys(obj):
     if isinstance(obj, dict):
         clean = {}
@@ -221,20 +170,58 @@ def save_db(db):
         print("FIREBASE SAVE ERROR:", exc)
         return False, str(exc)
 
+def update_user_streak(u, today_obj=None):
+    """Updates consecutive daily streak with 1 automatic Monthly Grace Pass."""
+    today_dt = today_obj or date.today()
+    today_str = str(today_dt)
+    last_str = u.get("last_checkin_date", "")
+    cur_month = today_dt.strftime("%Y-%m")
+
+    if last_str == today_str:
+        if u.get("streak", 0) < 1:
+            u["streak"] = 1
+        return "same_day"
+
+    u["devotion_days"] = u.get("devotion_days", 0) + 1
+    u["last_checkin_date"] = today_str
+
+    if not last_str:
+        u["streak"] = 1
+        return "started"
+
+    try:
+        last_dt = datetime.strptime(last_str, "%Y-%m-%d").date()
+        gap = (today_dt - last_dt).days
+        if gap == 1:
+            u["streak"] = u.get("streak", 0) + 1
+            return "continued"
+        elif gap == 2 and u.get("grace_month", "") != cur_month:
+            u["grace_month"] = cur_month
+            u["streak"] = u.get("streak", 0) + 1
+            return "grace_used"
+        else:
+            u["streak"] = 1
+            return "restarted"
+    except Exception:
+        u["streak"] = 1
+        return "started"
 
 def evaluate_user_badges(db, username):
-    """Checks all badge conditions and returns True if a NEW badge was unlocked."""
     u = db["users"][username]
     team = u["team"]
     altar_logs = db.get("family_altar", {}).get(team, [])
-    has_answered = any(bool(a.get("answered", "").strip()) for a in altar_logs)
+    board = db.get("prayer_board", [])
+    has_answered = any(bool(a.get("answered", "").strip()) for a in altar_logs) or any(
+        p.get("author") == username and p.get("status") == "Answered" for p in board
+    )
     level = (u.get("xp", 0) // 250) + 1
 
     rules = {
         "first_step": u.get("devotion_days", 0) >= 1,
-        "dawn_watchman": u.get("devotion_days", 0) >= 7,
+        "dawn_watchman": max(u.get("streak", 0), u.get("devotion_days", 0)) >= 7,
         "faithful_scribe": u.get("devotion_days", 0) >= 30,
         "notebook_scanner": u.get("ocr_scans", 0) >= 1,
+        "intercessor": u.get("prayers_offered", 0) >= 5,
         "altar_builder": len(altar_logs) >= 5,
         "altar_pillar": len(altar_logs) >= 52,
         "answered_prayer": has_answered,
@@ -248,10 +235,27 @@ def evaluate_user_badges(db, username):
     u["badges"] = new_unlocked
     return len(set(new_unlocked) - old_set) > 0
 
+def reset_quest_for_new_year(db):
+    """Clears all test XP, devotions, altars & prayers while keeping user profiles, PINs & themes."""
+    for u in db.get("users", {}).values():
+        u["xp"] = 0
+        u["devotion_days"] = 0
+        u["streak"] = 0
+        u["last_checkin_date"] = ""
+        u["grace_month"] = ""
+        u["am_count"] = 0
+        u["pm_count"] = 0
+        u["ocr_scans"] = 0
+        u["prayers_offered"] = 0
+        u["badges"] = []
+        u["devotions"] = []
+    db["family_altar"] = {t: [] for t in db.get("teams", [])}
+    db["prayer_board"] = []
+    save_db(db)
+
 _OCR_READER = None
 
 def read_notebook_image(uploaded_file):
-    """Reads handwritten/printed journal text from an uploaded image file."""
     if not HAS_PIL:
         return False, "Pillow is not installed. Run: pip install pillow easyocr"
     if not HAS_OCR:
@@ -278,14 +282,14 @@ def build_year_end_summary(db, username):
 
     lines = [
         "======================================================================",
-        f"  BIBLE ISLAND QUEST 2027 — YEAR-END SPIRITUAL & FAMILY ALTAR SUMMARY",
+        "  BIBLE ISLAND QUEST 2027 — YEAR-END SPIRITUAL & FAMILY ALTAR SUMMARY",
         f"  Hero: {username}  |  Team/Family: {team}  |  Level {level} ({u.get('xp', 0)} XP)",
         "======================================================================",
         "",
-        f"SUMMARY STATS:",
-        f"• Total Devotion Days Logged: {u.get('devotion_days', 0)}",
+        "SUMMARY STATS:",
+        f"• Total Devotion Days Logged: {u.get('devotion_days', 0)}  |  Consecutive Streak: {u.get('streak', 0)} days",
         f"• AM New Testament Readings: {u.get('am_count', 0)}  |  PM Old Testament Readings: {u.get('pm_count', 0)}",
-        f"• Notebook Photos Scanned (OCR): {u.get('ocr_scans', 0)}",
+        f"• Notebook Photos Scanned (OCR): {u.get('ocr_scans', 0)}  |  Prayers Offered: {u.get('prayers_offered', 0)}",
         f"• Family Altar Sessions ({team}): {len(altar_logs)}",
         f"• Badges Unlocked: {len(u.get('badges', []))} / {len(BADGES)}",
         "",
@@ -308,7 +312,7 @@ def build_year_end_summary(db, username):
 
     lines.extend([
         "----------------------------------------------------------------------",
-        f"PART 2: {team.upper()} — FAMILY ALTAR & ANSWERED PRAYERS",
+        f"PART 2: {team.upper()} — FAMILY ALTAR & HEART CHECK-INS",
         "----------------------------------------------------------------------",
     ])
     if not altar_logs:
@@ -317,7 +321,11 @@ def build_year_end_summary(db, username):
         for idx, a in enumerate(altar_logs, 1):
             lines.append(f"#{idx} | {a.get('date')} | Led by: {a.get('leader')}")
             lines.append(f"   Scripture: {a.get('scripture')}")
-            lines.append(f"   Prayer Focus: {a.get('prayers')}")
+            if a.get("happy"):
+                lines.append(f"   😊 Made Us Happy: {a.get('happy')}")
+            if a.get("sad"):
+                lines.append(f"   😢 Made Us Sad: {a.get('sad')}")
+            lines.append(f"   🙏 Prayer Focus: {a.get('prayers')}")
             if a.get("answered"):
                 lines.append(f"   🙌 ANSWERED PRAYER: {a.get('answered')}")
             lines.append("")

@@ -1,12 +1,13 @@
 import os
+import base64
 import streamlit as st
 from PIL import Image
 from datetime import datetime, date
 from ui_theme_audio import THEMES, apply_3d_theme, inject_audio_engine
 from data_and_ocr import (
     BADGES, load_bible_plan, get_reading_day,
-    load_db, save_db, evaluate_user_badges,
-    read_notebook_image, build_year_end_summary
+    load_db, save_db, update_user_streak, evaluate_user_badges,
+    reset_quest_for_new_year, read_notebook_image, build_year_end_summary
 )
 
 ICON_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app_icon.png")
@@ -19,26 +20,38 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+# Inject Mobile Home-Screen App Icon (iOS/Android Shortcut Support)
+if os.path.exists(ICON_PATH):
+    with open(ICON_PATH, "rb") as _ic_f:
+        _b64_icon = base64.b64encode(_ic_f.read()).decode("utf-8")
+    st.markdown(
+        f'<link rel="apple-touch-icon" href="data:image/png;base64,{_b64_icon}">'
+        f'<link rel="icon" type="image/png" href="data:image/png;base64,{_b64_icon}">',
+        unsafe_allow_html=True,
+    )
+
 db = load_db()
 bible_plan = load_bible_plan()
 
-if "victory_trigger" not in st.session_state:
-    st.session_state["victory_trigger"] = False
-if "reading_day" not in st.session_state:
-    st.session_state["reading_day"] = datetime.now().timetuple().tm_yday
-if "am_ocr_text" not in st.session_state:
-    st.session_state["am_ocr_text"] = ""
-if "pm_ocr_text" not in st.session_state:
-    st.session_state["pm_ocr_text"] = ""
+for _k, _def in [
+    ("victory_trigger", False),
+    ("reading_day", datetime.now().timetuple().tm_yday),
+    ("am_ocr_text", ""),
+    ("pm_ocr_text", ""),
+    ("unlocked_profiles", set()),
+]:
+    if _k not in st.session_state:
+        st.session_state[_k] = _def
 
 # ==============================================================================
-# SIDEBAR: USER PROFILE, TEAM/FAMILY, 3D THEME CUSTOMIZER, TEXT SIZE & AUDIO
+# SIDEBAR: PROFILE, PIN, THEME, TEXT SIZE, MELODIC BGM & PASTOR RESET
 # ==============================================================================
 with st.sidebar:
+    if os.path.exists(ICON_PATH):
+        st.image(PAGE_ICON, width=76)
     st.markdown("## 🏝️ Bible Island Quest")
     st.caption("RCC Island Park • Family & Cell Devotion Quest")
 
-    # 1. Select or Register Player
     user_list = list(db["users"].keys())
     selected_user = st.selectbox("👤 Select Hero / Member:", user_list)
 
@@ -73,9 +86,13 @@ with st.sidebar:
                     "font_size": 17,
                     "xp": 0,
                     "devotion_days": 0,
+                    "streak": 0,
+                    "last_checkin_date": "",
+                    "grace_month": "",
                     "am_count": 0,
                     "pm_count": 0,
                     "ocr_scans": 0,
+                    "prayers_offered": 0,
                     "badges": [],
                     "devotions": [],
                 }
@@ -101,15 +118,14 @@ with st.sidebar:
                 st.success("PIN updated successfully!")
     st.divider()
 
-    # 2. Custom Theme & Color Personalization
+    # Personal Theme & Custom Colors
     st.markdown("### 🎨 My Personal Theme")
     theme_names = list(THEMES.keys())
     cur_idx = theme_names.index(u["theme"]) if u.get("theme") in theme_names else 0
     chosen_theme = st.selectbox("Choose Palette:", theme_names, index=cur_idx)
     theme_cfg = dict(THEMES[chosen_theme])
 
-    use_custom_colors = st.checkbox("🖌️ Customize My Own Accent Colors", value=False)
-    if use_custom_colors:
+    if st.checkbox("🖌️ Customize My Own Accent Colors", value=False):
         c1, c2 = st.columns(2)
         p_col = c1.color_picker("Primary", u.get("custom_primary", theme_cfg["primary"]))
         a_col = c2.color_picker("Accent", u.get("custom_accent", theme_cfg["accent"]))
@@ -122,39 +138,57 @@ with st.sidebar:
         u["theme"] = chosen_theme
         save_db(db)
 
-    # 3. Grandma & Grandpa Friendly Text Size Slider
+    # Grandma & Grandpa Friendly Text Size Slider
     st.markdown("### 🔍 Text Size (Lolo & Lola Friendly)")
     font_px = st.slider("Adjust Reading Size (px):", min_value=14, max_value=26, value=int(u.get("font_size", 17)))
     if font_px != u.get("font_size"):
         u["font_size"] = font_px
         save_db(db)
 
-    # 4. Scripture BGM & Sound Effects Controls
-    st.markdown("### 🎵 BGM & Sound Effects")
-    bgm_on = st.toggle("🎹 Peaceful Scripture BGM", value=False)
-    sfx_on = st.toggle("🔔 Button Click & Victory SFX", value=True)
+    # Upgraded Melodic BGM & Sound Effects
+    st.markdown("### 🎵 Worship BGM & Sound Effects")
+    bgm_style = st.selectbox(
+        "Reading Background Music:",
+        ["🔇 Muted", "🎹 Worship Piano Arpeggio", "✨ Music Box Lullaby"],
+        index=0
+    )
+    custom_mp3 = st.file_uploader("Or play your own MP3:", type=["mp3", "wav"])
+    if custom_mp3 is not None:
+        st.audio(custom_mp3, format="audio/mp3", loop=True)
+    sfx_on = st.toggle("🔔 Click & Badge Victory Fanfare", value=True)
 
-# Apply 3D CSS & Web Audio Engine
+    # Pastor / Team Leader New Year Reset Tool
+    if u.get("role") == "Team Leader":
+        st.divider()
+        with st.expander("🔄 Pastor's Jan 1, 2027 Reset"):
+            st.caption("Clears all test XP, devotions, altars & prayers while keeping all member profiles, PINs & themes.")
+            reset_pin_in = st.text_input("Confirm Leader PIN:", type="password", max_chars=4, key="reset_pin_box")
+            if st.button("🧹 Reset Test Data for 2027"):
+                if reset_pin_in == str(u.get("pin", "1234")):
+                    reset_quest_for_new_year(db)
+                    st.success("All test stats reset to 0 XP! Ready for Jan 1, 2027!")
+                    st.rerun()
+                else:
+                    st.error("Incorrect Leader PIN.")
+
 apply_3d_theme(theme_cfg, font_px)
-inject_audio_engine(bgm_on, sfx_on, play_victory=st.session_state["victory_trigger"])
+inject_audio_engine(bgm_style, sfx_on, play_victory=st.session_state["victory_trigger"])
 st.session_state["victory_trigger"] = False
+
 # ==============================================================================
 # 4-DIGIT PROFILE PIN LOCK SCREEN
 # ==============================================================================
-if "unlocked_profiles" not in st.session_state:
-    st.session_state["unlocked_profiles"] = set()
-
 expected_pin = str(u.get("pin", "1234"))
 if selected_user not in st.session_state["unlocked_profiles"]:
     st.markdown(f"""
     <div class="card-3d" style="max-width: 480px; margin: 40px auto; text-align: center;">
         <h2>🔒 Profile Locked: {selected_user}</h2>
         <p>Enter your <b>4-digit PIN</b> to access your Devotion & Family Altar Quest.</p>
-        <p style="font-size: 0.85em; opacity: 0.75;">(Default PIN for pre-loaded family accounts is <b>1234</b> — change it in the sidebar anytime!)</p>
+        <p style="font-size: 0.85em; opacity: 0.75;">(Default PIN for pre-loaded family accounts is <b>1234</b>)</p>
     </div>
     """, unsafe_allow_html=True)
 
-    c_pad1, c_pin, c_pad2 = st.columns([1, 1.2, 1])
+    _, c_pin, _ = st.columns([1, 1.2, 1])
     with c_pin:
         entered_pin = st.text_input("4-Digit PIN:", max_chars=4, type="password", key=f"pin_gate_{selected_user}")
         if st.button("🔓 Unlock My Quest", use_container_width=True):
@@ -166,29 +200,32 @@ if selected_user not in st.session_state["unlocked_profiles"]:
     st.stop()
 
 # ==============================================================================
-# TOP 3D HERO BANNER & LEVEL PROGRESS
+# TOP 3D HERO BANNER & STREAK STATUS
 # ==============================================================================
 xp = u.get("xp", 0)
 level = (xp // 250) + 1
 xp_in_lvl = xp % 250
+cur_month_str = date.today().strftime("%Y-%m")
+grace_avail = "🛡️ Monthly Grace Pass Ready" if u.get("grace_month") != cur_month_str else "⏳ Grace Pass Used This Month"
 
 st.markdown(f"""
 <div class="card-3d">
     <h1>🏝️ BIBLE ISLAND QUEST 2027</h1>
     <p>Welcome back, <b>{selected_user}</b> ({u['team']} • {u['role']}) &nbsp;|&nbsp;
     <b>Level {level}</b> &nbsp;|&nbsp; <b>{xp:,} XP</b> &nbsp;|&nbsp;
-    🔥 <b>{u.get('devotion_days', 0)} Devotion Days</b> &nbsp;|&nbsp;
-    🏆 <b>{len(u.get('badges', []))} / {len(BADGES)} Badges</b></p>
+    🔥 <b>{u.get('streak', 0)}-Day Streak</b> ({u.get('devotion_days', 0)} Total Days) &nbsp;|&nbsp;
+    🏆 <b>{len(u.get('badges', []))} / {len(BADGES)} Badges</b> &nbsp;|&nbsp;
+    <i>{grace_avail}</i></p>
 </div>
 """, unsafe_allow_html=True)
 st.progress(xp_in_lvl / 250.0, text=f"Level {level} Progress: {xp_in_lvl} / 250 XP to Level {level + 1}")
-
 # ==============================================================================
-# MAIN NAVIGATION TABS
+# MAIN NAVIGATION TABS (7 TABS)
 # ==============================================================================
-tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
+tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
     "📖 Daily Devotion & OCR",
     "🏡 Family Altar",
+    "🙏 Prayer Request Board",
     "🏆 Badges & Trophies",
     "👥 Team Leader Board",
     "🏅 Church Leaderboard",
@@ -196,7 +233,7 @@ tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
 ])
 
 # ------------------------------------------------------------------------------
-# TAB 1: DAILY G12 AM/PM DEVOTION + NOTEBOOK PHOTO READER (OCR)
+# TAB 1: DAILY G12 AM/PM DEVOTION + OCR SCANNER + PAST REFLECTIONS EDITOR
 # ------------------------------------------------------------------------------
 with tab1:
     nav1, nav2, nav3, nav4 = st.columns([1, 1, 1, 3])
@@ -215,7 +252,7 @@ with tab1:
 
     col_am, col_pm = st.columns(2)
 
-    # LEFT COLUMN: MORNING (AM) — NEW TESTAMENT + DEDICATED AM OCR
+    # LEFT COLUMN: MORNING (AM) — NEW TESTAMENT
     with col_am:
         st.markdown(f"""
         <div class="card-3d">
@@ -244,26 +281,23 @@ with tab1:
             "✍️ AM Reflection & Morning Prayer:",
             value=st.session_state["am_ocr_text"],
             key="am_note_in",
-            height=160,
-            placeholder="Write what God spoke to you this morning (or scan AM photo above)..."
+            height=150,
+            placeholder="What did God speak to you this morning?"
         )
 
         if st.button("☀️ Save AM Devotion (+50 XP)", key="btn_save_am"):
             if not am_note.strip() and not am_verse.strip():
                 st.warning("Write your AM Rhema verse or reflection first!")
             else:
-                today_str = str(date.today())
-                already_logged_today = any(d.get("date") == today_str for d in u.get("devotions", []))
+                streak_res = update_user_streak(u)
                 u.setdefault("devotions", []).append({
-                    "date": today_str,
+                    "date": str(date.today()),
                     "plan_day": f"Day {day_id} ({m_day})",
                     "session": "☀️ AM (New Testament)",
                     "passage": am_nt,
                     "verse": am_verse.strip(),
                     "reflection": am_note.strip(),
                 })
-                if not already_logged_today:
-                    u["devotion_days"] = u.get("devotion_days", 0) + 1
                 u["am_count"] = u.get("am_count", 0) + 1
                 u["xp"] = u.get("xp", 0) + 50
                 unlocked_new = evaluate_user_badges(db, selected_user)
@@ -272,10 +306,12 @@ with tab1:
                 if unlocked_new:
                     st.session_state["victory_trigger"] = True
                     st.balloons()
+                if streak_res == "grace_used":
+                    st.info("🛡️ Monthly Grace Pass protected your daily streak!")
                 st.success("☀️ AM Devotion Saved! +50 XP awarded!")
                 st.rerun()
 
-    # RIGHT COLUMN: EVENING (PM) — OLD TESTAMENT + DEDICATED PM OCR
+    # RIGHT COLUMN: EVENING (PM) — OLD TESTAMENT
     with col_pm:
         st.markdown(f"""
         <div class="card-3d">
@@ -304,26 +340,23 @@ with tab1:
             "✍️ PM Reflection & Evening Gratitude:",
             value=st.session_state["pm_ocr_text"],
             key="pm_note_in",
-            height=160,
-            placeholder="Write what God spoke to you tonight (or scan PM photo above)..."
+            height=150,
+            placeholder="What did God speak to you tonight?"
         )
 
         if st.button("🌙 Save PM Devotion (+50 XP)", key="btn_save_pm"):
             if not pm_note.strip() and not pm_verse.strip():
                 st.warning("Write your PM Rhema verse or reflection first!")
             else:
-                today_str = str(date.today())
-                already_logged_today = any(d.get("date") == today_str for d in u.get("devotions", []))
+                streak_res = update_user_streak(u)
                 u.setdefault("devotions", []).append({
-                    "date": today_str,
+                    "date": str(date.today()),
                     "plan_day": f"Day {day_id} ({m_day})",
                     "session": "🌙 PM (Old Testament)",
                     "passage": pm_ot,
                     "verse": pm_verse.strip(),
                     "reflection": pm_note.strip(),
                 })
-                if not already_logged_today:
-                    u["devotion_days"] = u.get("devotion_days", 0) + 1
                 u["pm_count"] = u.get("pm_count", 0) + 1
                 u["xp"] = u.get("xp", 0) + 50
                 unlocked_new = evaluate_user_badges(db, selected_user)
@@ -332,11 +365,35 @@ with tab1:
                 if unlocked_new:
                     st.session_state["victory_trigger"] = True
                     st.balloons()
+                if streak_res == "grace_used":
+                    st.info("🛡️ Monthly Grace Pass protected your daily streak!")
                 st.success("🌙 PM Devotion Saved! +50 XP awarded!")
                 st.rerun()
 
+    # PAST DEVOTIONS VIEWER & EDITOR
+    st.divider()
+    with st.expander("📚 Browse & Edit My Past Devotion Entries"):
+        past_list = u.get("devotions", [])
+        if not past_list:
+            st.info("No saved devotion entries yet. Your AM & PM check-ins will appear here!")
+        else:
+            options = [
+                f"#{i+1} | {entry.get('date')} | {entry.get('session', 'Devotion')} ({entry.get('passage', '')})"
+                for i, entry in enumerate(past_list)
+            ]
+            chosen_idx = st.selectbox("Select an entry to view or edit:", range(len(options)), format_func=lambda idx: options[idx], index=len(options) - 1)
+            target_entry = past_list[chosen_idx]
+            edit_v = st.text_input("Edit Rhema Verse:", value=target_entry.get("verse", ""), key=f"ed_v_{chosen_idx}")
+            edit_r = st.text_area("Edit Reflection:", value=target_entry.get("reflection", ""), height=130, key=f"ed_r_{chosen_idx}")
+            if st.button("💾 Save Changes to Entry", key=f"save_ed_{chosen_idx}"):
+                target_entry["verse"] = edit_v.strip()
+                target_entry["reflection"] = edit_r.strip()
+                save_db(db)
+                st.success("Past devotion entry updated!")
+                st.rerun()
+
 # ------------------------------------------------------------------------------
-# TAB 2: FAMILY ALTAR TRACKER (TEAM / HOUSEHOLD WORSHIP & PRAYER LOG)
+# TAB 2: FAMILY ALTAR TRACKER (WITH HAPPY & SAD HEART CHECK-INS!)
 # ------------------------------------------------------------------------------
 with tab2:
     user_team = u["team"]
@@ -345,7 +402,7 @@ with tab2:
 
     st.markdown(f"""
     <div class="card-3d">
-        <h2>🏡 {user_team} — Family Altar & Household Prayer</h2>
+        <h2>🏡 {user_team} — Family Altar & Heart Check-In</h2>
         <p>Total Family Altar Sessions in 2027: <b>{len(altar_history)} / 52 Weeks</b></p>
     </div>
     """, unsafe_allow_html=True)
@@ -355,21 +412,27 @@ with tab2:
         altar_date = st.date_input("📅 Family Altar Date:", value=date.today())
         altar_leader = st.selectbox("🎤 Who Led Today's Family Altar?", team_members if team_members else [selected_user])
         altar_scripture = st.text_input("📖 Scripture Passage Read Together:", placeholder="e.g., Psalm 91 or Joshua 24:15")
-        altar_prayers = st.text_area("🙏 Family Prayer Requests & Declarations:", height=110, placeholder="Write what your family prayed for today...")
-        altar_answered = st.text_input("🙌 Answered Prayers / Testimonies (Optional — unlocks Testimony Keeper badge!):", placeholder="Record any breakthrough or answered prayer...")
+
+        c_hap, c_sad = st.columns(2)
+        altar_happy = c_hap.text_area("😊 What made you happy today?", height=95, placeholder="Share wins, blessings, or joyful moments...")
+        altar_sad = c_sad.text_area("😢 What made you sad today?", height=95, placeholder="Share burdens, disappointments, or heavy moments...")
+
+        altar_prayers = st.text_area("🙏 Family Prayer Requests & Declarations:", height=95, placeholder="Write what your family prayed for today...")
+        altar_answered = st.text_input("🙌 Answered Prayers / Testimonies (Optional):", placeholder="Record any breakthrough or answered prayer...")
 
         if st.button("🔥 Record Family Altar Session (+150 XP)"):
-            if not altar_scripture.strip() and not altar_prayers.strip():
-                st.warning("Please enter a Scripture passage or prayer note before recording.")
+            if not altar_scripture.strip() and not altar_prayers.strip() and not altar_happy.strip():
+                st.warning("Please fill in your Scripture, happy/sad check-in, or prayer note first.")
             else:
                 altar_history.append({
                     "date": str(altar_date),
                     "leader": altar_leader,
                     "scripture": altar_scripture.strip(),
+                    "happy": altar_happy.strip(),
+                    "sad": altar_sad.strip(),
                     "prayers": altar_prayers.strip(),
                     "answered": altar_answered.strip(),
                 })
-                # Award +150 XP to the logged-in user and +75 XP to every team member
                 for member in team_members:
                     db["users"][member]["xp"] = db["users"][member].get("xp", 0) + (150 if member == selected_user else 75)
                 unlocked_new = evaluate_user_badges(db, selected_user)
@@ -385,22 +448,109 @@ with tab2:
         if not altar_history:
             st.info("No Family Altar entries yet. Gather the family and log your first session!")
         else:
-            for item in reversed(altar_history[-6:]):
+            for item in reversed(altar_history[-5:]):
+                hap_html = f"<br>😊 <b>Happy:</b> {item['happy']}" if item.get("happy") else ""
+                sad_html = f"<br>😢 <b>Sad:</b> {item['sad']}" if item.get("sad") else ""
                 ans_html = f"<br>🙌 <b>Answered:</b> {item['answered']}" if item.get("answered") else ""
                 st.markdown(f"""
                 <div class="card-3d">
                     <b>📅 {item['date']}</b> • Led by <b>{item['leader']}</b><br>
-                    📖 <i>{item['scripture']}</i><br>
+                    📖 <i>{item['scripture']}</i>{hap_html}{sad_html}<br>
                     🙏 {item['prayers']}{ans_html}
                 </div>
                 """, unsafe_allow_html=True)
-
 # ------------------------------------------------------------------------------
-# TAB 3: 3D TROPHY & BADGE HALL
+# TAB 3: PRAYER REQUEST BOARD (SHARED TEAM & CHURCH INTERCESSION)
 # ------------------------------------------------------------------------------
 with tab3:
+    st.markdown("### 🙏 Prayer Request Board — Stand in Faith Together")
+    st.caption("Post prayer requests for your family/cell team or all of RCC Island Park, and tap '🙏 I Prayed (+10 XP)' to encourage one another!")
+
+    pb_form, pb_feed = st.columns([2, 3])
+    with pb_form:
+        st.markdown('<div class="card-3d"><b>✍️ Post a New Prayer Request</b></div>', unsafe_allow_html=True)
+        pr_scope = st.radio("Share With:", ["🏛️ Whole Church (RCC Island Park)", f"👥 My Team Only ({u['team']})"])
+        pr_text = st.text_area("Prayer Request Details:", height=120, placeholder="How can your family or church pray for you today?")
+        if st.button("📣 Post to Prayer Request Board (+25 XP)"):
+            if not pr_text.strip():
+                st.warning("Write your prayer request before posting.")
+            else:
+                db.setdefault("prayer_board", []).append({
+                    "id": f"pr_{int(datetime.now().timestamp())}",
+                    "date": str(date.today()),
+                    "author": selected_user,
+                    "team": u["team"],
+                    "scope": "church" if "Whole Church" in pr_scope else "team",
+                    "request": pr_text.strip(),
+                    "prayed_by": [],
+                    "status": "Active",
+                })
+                u["xp"] = u.get("xp", 0) + 25
+                save_db(db)
+                st.success("🙏 Posted to the Prayer Request Board! (+25 XP)")
+                st.rerun()
+
+    with pb_feed:
+        filter_view = st.selectbox("Filter Prayer Requests:", ["All Visible Requests", "Active Only", "🙌 Answered Testimonies"])
+        all_prayers = db.get("prayer_board", [])
+        visible_prayers = [
+            p for p in reversed(all_prayers)
+            if p.get("scope") == "church" or p.get("team") == u["team"]
+        ]
+        if filter_view == "Active Only":
+            visible_prayers = [p for p in visible_prayers if p.get("status") != "Answered"]
+        elif filter_view == "🙌 Answered Testimonies":
+            visible_prayers = [p for p in visible_prayers if p.get("status") == "Answered"]
+
+        if not visible_prayers:
+            st.info("No prayer requests in this view yet. Be the first to post a prayer request on the left!")
+        else:
+            for p_idx, p_item in enumerate(visible_prayers):
+                prayed_list = p_item.setdefault("prayed_by", [])
+                is_answered = p_item.get("status") == "Answered"
+                badge_tag = "🙌 ANSWERED" if is_answered else ("🏛️ Church-Wide" if p_item.get("scope") == "church" else f"👥 {p_item.get('team')}")
+                card_cls = "badge-unlocked" if is_answered else "card-3d"
+
+                st.markdown(f"""
+                <div class="{card_cls}" style="text-align: left;">
+                    <b>👤 {p_item.get('author')}</b> ({p_item.get('team')}) • <i>{p_item.get('date')}</i> • <b>[{badge_tag}]</b><br><br>
+                    {p_item.get('request')}<br><br>
+                    🙏 <b>Prayed by {len(prayed_list)} believer(s):</b> {', '.join(prayed_list) if prayed_list else 'Be the first to pray!'}
+                </div>
+                """, unsafe_allow_html=True)
+
+                b1, b2 = st.columns(2)
+                if selected_user not in prayed_list:
+                    if b1.button("🙏 I Prayed (+10 XP)", key=f"pray_btn_{p_item.get('id', p_idx)}"):
+                        prayed_list.append(selected_user)
+                        u["prayers_offered"] = u.get("prayers_offered", 0) + 1
+                        u["xp"] = u.get("xp", 0) + 10
+                        unlocked_new = evaluate_user_badges(db, selected_user)
+                        save_db(db)
+                        if unlocked_new:
+                            st.session_state["victory_trigger"] = True
+                            st.balloons()
+                        st.rerun()
+                else:
+                    b1.caption("✅ You prayed for this request")
+
+                if not is_answered and (p_item.get("author") == selected_user or u.get("role") == "Team Leader"):
+                    if b2.button("🙌 Mark Answered! (+50 XP)", key=f"ans_btn_{p_item.get('id', p_idx)}"):
+                        p_item["status"] = "Answered"
+                        u["xp"] = u.get("xp", 0) + 50
+                        unlocked_new = evaluate_user_badges(db, selected_user)
+                        save_db(db)
+                        if unlocked_new:
+                            st.session_state["victory_trigger"] = True
+                            st.balloons()
+                        st.rerun()
+
+# ------------------------------------------------------------------------------
+# TAB 4: 3D TROPHY & BADGE HALL
+# ------------------------------------------------------------------------------
+with tab4:
     st.markdown("### 🏆 Hall of Trophies & Unlocked Badges")
-    st.caption("Every daily devotion, notebook OCR scan, and Family Altar session unlocks 3D badges with victory fanfare!")
+    st.caption("Every daily devotion, notebook OCR scan, Prayer Board intercession, and Family Altar session unlocks 3D badges!")
 
     unlocked_list = u.get("badges", [])
     cols = st.columns(2)
@@ -422,12 +572,12 @@ with tab3:
             """, unsafe_allow_html=True)
 
 # ------------------------------------------------------------------------------
-# TAB 4: TEAM LEADER OVERSIGHT BOARD (FAMILIES & CELL GROUPS)
+# TAB 5: TEAM LEADER OVERSIGHT BOARD (FAMILIES & CELL GROUPS)
 # ------------------------------------------------------------------------------
-with tab4:
+with tab5:
     st.markdown("### 👥 Team & Family Oversight Board (RCC Island Park)")
     if u.get("role") != "Team Leader":
-        st.info("Tip: Switch your role to 'Team Leader' when signing up (or in your profile) to oversee all cell/family teams.")
+        st.info("Tip: Switch your role to 'Team Leader' when signing up to oversee all cell/family teams.")
 
     inspect_team = st.selectbox("Select Team / Family to Inspect:", db["teams"], index=db["teams"].index(u["team"]) if u["team"] in db["teams"] else 0)
     t_altars = db.get("family_altar", {}).get(inspect_team, [])
@@ -448,15 +598,16 @@ with tab4:
             st.markdown(f"""
             <div class="card-3d">
                 <b>👤 {m_name}</b> ({m_data.get('role', 'Member')}) — <b>Level {m_lvl} ({m_data.get('xp', 0)} XP)</b><br>
-                🔥 Devotion Days: <b>{m_data.get('devotion_days', 0)}</b> &nbsp;|&nbsp;
-                ☀️ AM (NT): <b>{m_data.get('am_count', 0)}</b> &nbsp;|&nbsp;
-                🌙 PM (OT): <b>{m_data.get('pm_count', 0)}</b> &nbsp;|&nbsp;
+                🔥 Streak: <b>{m_data.get('streak', 0)}d</b> ({m_data.get('devotion_days', 0)} total) &nbsp;|&nbsp;
+                ☀️ AM: <b>{m_data.get('am_count', 0)}</b> &nbsp;|&nbsp;
+                🌙 PM: <b>{m_data.get('pm_count', 0)}</b> &nbsp;|&nbsp;
+                🙏 Prayers: <b>{m_data.get('prayers_offered', 0)}</b> &nbsp;|&nbsp;
                 🏆 Badges: <b>{len(m_data.get('badges', []))}</b> &nbsp;|&nbsp;
                 📅 Last Check-In: <b>{last_dev}</b>
             </div>
             """, unsafe_allow_html=True)
 # ------------------------------------------------------------------------------
-# TAB 6: CHURCH-WIDE TEAM & FAMILY LEADERBOARD (RCC ISLAND PARK)
+# TAB 6: CHURCH-WIDE TEAM & FAMILY LEADERBOARD + WEDNESDAY QR CODE
 # ------------------------------------------------------------------------------
 with tab6:
     st.markdown("### 🏅 RCC Island Park — Church-Wide Team & Family Leaderboard")
@@ -471,7 +622,6 @@ with tab6:
         total_dev_days = sum(m.get("devotion_days", 0) for m in t_members)
         total_badges = sum(len(m.get("badges", [])) for m in t_members)
 
-        # Total Team Score includes +100 Team Bonus XP per Family Altar session
         team_score = member_xp + (altar_count * 100)
         avg_xp = int(team_score / member_count) if member_count > 0 else 0
 
@@ -485,7 +635,6 @@ with tab6:
             "badges": total_badges,
         })
 
-    # Sort highest Team Score first
     leaderboard_rows.sort(key=lambda x: x["score"], reverse=True)
     top_score = max((r["score"] for r in leaderboard_rows), default=1)
     if top_score <= 0:
@@ -515,21 +664,21 @@ with tab6:
     st.divider()
     st.markdown("### 🌟 Top 5 Individual Quest Heroes (Across All Teams)")
     all_heroes = [
-        (name, info.get("team", ""), info.get("xp", 0), info.get("devotion_days", 0))
+        (name, info.get("team", ""), info.get("xp", 0), info.get("streak", 0))
         for name, info in db.get("users", {}).items()
     ]
     all_heroes.sort(key=lambda x: x[2], reverse=True)
 
-    for rank_i, (h_name, h_team, h_xp, h_days) in enumerate(all_heroes[:5], 1):
+    for rank_i, (h_name, h_team, h_xp, h_streak) in enumerate(all_heroes[:5], 1):
         h_lvl = (h_xp // 250) + 1
         st.markdown(f"""
         <div class="card-3d" style="padding: 12px 18px;">
-            <b>#{rank_i} {h_name}</b> ({h_team}) — <b>Level {h_lvl} ({h_xp:,} XP)</b> &nbsp;|&nbsp; 🔥 <b>{h_days} Devotion Days</b>
+            <b>#{rank_i} {h_name}</b> ({h_team}) — <b>Level {h_lvl} ({h_xp:,} XP)</b> &nbsp;|&nbsp; 🔥 <b>{h_streak}-Day Streak</b>
         </div>
         """, unsafe_allow_html=True)
+
     st.divider()
     st.markdown("### 📲 Wednesday Prayer Night Announcement — Join & Form Your Team!")
-
     APP_PUBLIC_URL = "https://bible-island-quest-2027-ztfmcztksh2wgxu4j4zm.streamlit.app/"
 
     qr_col, guide_col = st.columns([1.2, 2])
@@ -559,19 +708,19 @@ with tab6:
         <div class="card-3d" style="text-align: left;">
             <h3>🚀 3-Step Quick Start for Cell Leaders & Families</h3>
             <p>
-                <b>1. Scan the QR Code</b> (or open <code>{APP_PUBLIC_URL}</code>) and tap <b>Add to Home Screen</b>.<br><br>
-                <b>2. Form Your Family or Cell Team:</b> Open the left sidebar → tap <b>➕ New Member / Family Sign-Up</b> → pick an existing team or select <b>+ Create New Team</b> (e.g., <i>"Dela Cruz Family"</i> or <i>"Men's Cell 2"</i>) and set your <b>4-digit PIN</b>.<br><br>
-                <b>3. Check In Together All Year:</b> Log your <b>AM (New Testament)</b> & <b>PM (Old Testament)</b> readings, scan notebook photos, and record weekly <b>Family Altars</b> to climb the RCC Island Park Leaderboard!
+                <b>1. Scan the QR Code</b> (or open <code>{APP_PUBLIC_URL}</code>) in Chrome/Safari and tap <b>Add to Home Screen</b>.<br><br>
+                <b>2. Form Your Family or Cell Team:</b> Open the top-left sidebar → tap <b>➕ New Member / Family Sign-Up</b> → pick an existing team or select <b>+ Create New Team</b> and set your <b>4-digit PIN</b>.<br><br>
+                <b>3. Check In Together All Year:</b> Log <b>AM & PM readings</b>, share on the <b>Prayer Request Board</b>, and record weekly <b>Family Altars</b>!
             </p>
         </div>
         """, unsafe_allow_html=True)
 
 # ------------------------------------------------------------------------------
-# TAB 5: 2027 YEAR-END SPIRITUAL & FAMILY ALTAR SUMMARY
+# TAB 7: 2027 YEAR-END SPIRITUAL & FAMILY ALTAR SUMMARY
 # ------------------------------------------------------------------------------
-with tab5:
+with tab7:
     st.markdown("### 📜 2027 Year-End Spiritual & Family Altar Summary")
-    st.caption("Automatically compiles all your typed devotions, OCR-scanned notebook pages, Rhema verses, and Family Altar prayers.")
+    st.caption("Automatically compiles all your typed devotions, OCR-scanned notebook pages, Rhema verses, and Family Altar heart check-ins.")
 
     summary_txt = build_year_end_summary(db, selected_user)
     st.download_button(
