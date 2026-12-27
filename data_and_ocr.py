@@ -34,6 +34,7 @@ BADGES = [
     ("answered_prayer", "🙌 Testimony Keeper", "Record an Answered Prayer in Family Altar or Prayer Board"),
     ("nt_explorer", "📖 New Testament Explorer", "Log 100+ AM New Testament readings"),
     ("ot_explorer", "📜 Old Testament Explorer", "Log 100+ PM Old Testament readings"),
+    ("word_finisher", "🎓 365-Day Word Finisher", "Complete all 365 AM & 365 PM Bible readings in 2027"),
     ("island_champion", "👑 Bible Island Champion", "Reach Level 10 (2,500+ XP) in 2027"),
 ]
 
@@ -227,6 +228,7 @@ def evaluate_user_badges(db, username):
         "answered_prayer": has_answered,
         "nt_explorer": u.get("am_count", 0) >= 100,
         "ot_explorer": u.get("pm_count", 0) >= 100,
+        "word_finisher": u.get("am_count", 0) >= 365 and u.get("pm_count", 0) >= 365,
         "island_champion": level >= 10,
     }
 
