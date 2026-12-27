@@ -179,6 +179,9 @@ def load_db():
                     base[k].update(cloud_data[k])
                 elif k in cloud_data:
                     base[k] = cloud_data[k]
+            for u_info in base.get("users", {}).values():
+                u_info.setdefault("devotions", [])
+                u_info.setdefault("badges", [])
             return base
     except Exception as exc:
         print("FIREBASE LOAD ERROR:", exc)

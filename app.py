@@ -249,7 +249,7 @@ with tab1:
             else:
                 today_str = str(date.today())
                 already_logged_today = any(d.get("date") == today_str for d in u.get("devotions", []))
-                u["devotions"].append({
+                u.setdefault("devotions", []).append({
                     "date": today_str,
                     "plan_day": f"Day {day_id} ({m_day})",
                     "session": "☀️ AM (New Testament)",
@@ -309,7 +309,7 @@ with tab1:
             else:
                 today_str = str(date.today())
                 already_logged_today = any(d.get("date") == today_str for d in u.get("devotions", []))
-                u["devotions"].append({
+                u.setdefault("devotions", []).append({
                     "date": today_str,
                     "plan_day": f"Day {day_id} ({m_day})",
                     "session": "🌙 PM (Old Testament)",
