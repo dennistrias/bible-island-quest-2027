@@ -1,4 +1,6 @@
+import os
 import streamlit as st
+from PIL import Image
 from datetime import datetime, date
 from ui_theme_audio import THEMES, apply_3d_theme, inject_audio_engine
 from data_and_ocr import (
@@ -7,9 +9,12 @@ from data_and_ocr import (
     read_notebook_image, build_year_end_summary
 )
 
+ICON_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app_icon.png")
+PAGE_ICON = Image.open(ICON_PATH) if os.path.exists(ICON_PATH) else "🏝️"
+
 st.set_page_config(
     page_title="Bible Island Quest 2027",
-    page_icon="🏝️",
+    page_icon=PAGE_ICON,
     layout="wide",
     initial_sidebar_state="expanded"
 )
